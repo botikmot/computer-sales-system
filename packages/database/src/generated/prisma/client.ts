@@ -112,6 +112,16 @@ export type PurchaseRequest = Prisma.PurchaseRequestModel
  */
 export type PurchaseRequestItem = Prisma.PurchaseRequestItemModel
 /**
+ * Model RequestForQuotation
+ * 
+ */
+export type RequestForQuotation = Prisma.RequestForQuotationModel
+/**
+ * Model RequestForQuotationItem
+ * 
+ */
+export type RequestForQuotationItem = Prisma.RequestForQuotationItemModel
+/**
  * Model SupplierQuotation
  * 
  */

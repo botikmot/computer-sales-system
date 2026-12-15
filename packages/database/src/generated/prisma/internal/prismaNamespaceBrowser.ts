@@ -65,6 +65,8 @@ export const ModelName = {
   AssemblyComponent: 'AssemblyComponent',
   PurchaseRequest: 'PurchaseRequest',
   PurchaseRequestItem: 'PurchaseRequestItem',
+  RequestForQuotation: 'RequestForQuotation',
+  RequestForQuotationItem: 'RequestForQuotationItem',
   SupplierQuotation: 'SupplierQuotation',
   SupplierQuotationItem: 'SupplierQuotationItem',
   PurchaseOrder: 'PurchaseOrder',
@@ -321,12 +323,42 @@ export const PurchaseRequestItemScalarFieldEnum = {
 export type PurchaseRequestItemScalarFieldEnum = (typeof PurchaseRequestItemScalarFieldEnum)[keyof typeof PurchaseRequestItemScalarFieldEnum]
 
 
+export const RequestForQuotationScalarFieldEnum = {
+  id: 'id',
+  rfqNo: 'rfqNo',
+  branchId: 'branchId',
+  supplierId: 'supplierId',
+  purchaseRequestId: 'purchaseRequestId',
+  status: 'status',
+  issueDate: 'issueDate',
+  dueDate: 'dueDate',
+  notes: 'notes',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RequestForQuotationScalarFieldEnum = (typeof RequestForQuotationScalarFieldEnum)[keyof typeof RequestForQuotationScalarFieldEnum]
+
+
+export const RequestForQuotationItemScalarFieldEnum = {
+  id: 'id',
+  requestForQuotationId: 'requestForQuotationId',
+  productId: 'productId',
+  quantity: 'quantity',
+  notes: 'notes'
+} as const
+
+export type RequestForQuotationItemScalarFieldEnum = (typeof RequestForQuotationItemScalarFieldEnum)[keyof typeof RequestForQuotationItemScalarFieldEnum]
+
+
 export const SupplierQuotationScalarFieldEnum = {
   id: 'id',
   quotationNo: 'quotationNo',
   branchId: 'branchId',
   supplierId: 'supplierId',
   purchaseRequestId: 'purchaseRequestId',
+  requestForQuotationId: 'requestForQuotationId',
   status: 'status',
   quotationDate: 'quotationDate',
   validUntil: 'validUntil',

@@ -169,6 +169,12 @@ const sections: {
         permission: "purchasing.requests",
       },
       {
+        label: "Request for Quotations",
+        icon: FileText,
+        href: "/request-for-quotations",
+        permission: "purchasing.quotations",
+      },
+      {
         label: "Supplier Quotations",
         icon: FileText,
         href: "/supplier-quotations",

@@ -27,6 +27,9 @@ import { CashBankAccountService } from './cash-bank-account.service.js';
 import { PaymentVoucherController } from './payment-voucher.controller.js';
 import { PaymentVoucherService } from './payment-voucher.service.js';
 
+import { RequestForQuotationController } from './request-for-quotation.controller.js';
+import { RequestForQuotationService } from './request-for-quotation.service.js';
+
 import { AuthModule } from '../auth/auth.module.js';
 
 @Module({
@@ -41,6 +44,7 @@ import { AuthModule } from '../auth/auth.module.js';
     SupplierPaymentController,
     CashBankAccountController,
     PaymentVoucherController,
+    RequestForQuotationController,
   ],
   providers: [
     PurchaseRequestService,
@@ -52,6 +56,7 @@ import { AuthModule } from '../auth/auth.module.js';
     SupplierPaymentService,
     CashBankAccountService,
     PaymentVoucherService,
+    RequestForQuotationService,
   ],
 })
 export class PurchasingModule {}

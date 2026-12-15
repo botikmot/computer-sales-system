@@ -7,7 +7,11 @@ import { SupplierQuotationForm } from "@/features/purchasing/supplier-quotations
 export default function NewSupplierQuotationPage() {
   const searchParams = useSearchParams();
 
-  const purchaseRequestId = searchParams.get("purchaseRequestId") ?? "";
+  const requestForQuotationId = searchParams.get("requestForQuotationId") ?? "";
 
-  return <SupplierQuotationForm initialPurchaseRequestId={purchaseRequestId} />;
+  return (
+    <SupplierQuotationForm
+      initialRequestForQuotationId={requestForQuotationId}
+    />
+  );
 }

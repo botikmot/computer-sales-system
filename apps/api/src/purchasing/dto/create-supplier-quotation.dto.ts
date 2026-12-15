@@ -1,12 +1,10 @@
 import {
   ArrayMinSize,
   IsDateString,
-  IsInt,
   IsNumber,
   IsOptional,
   IsString,
   IsUUID,
-  Max,
   MaxLength,
   Min,
   ValidateNested,
@@ -17,10 +15,6 @@ export class SupplierQuotationItemDto {
   @IsUUID()
   productId!: string;
 
-  @IsInt()
-  @Min(1)
-  quantity!: number;
-
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0)
@@ -29,13 +23,7 @@ export class SupplierQuotationItemDto {
 
 export class CreateSupplierQuotationDto {
   @IsUUID()
-  branchId!: string;
-
-  @IsUUID()
-  supplierId!: string;
-
-  @IsUUID()
-  purchaseRequestId!: string;
+  requestForQuotationId!: string;
 
   @IsOptional()
   @IsDateString()

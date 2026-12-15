@@ -73,6 +73,17 @@ export const SupplierQuotationStatus = {
 export type SupplierQuotationStatus = (typeof SupplierQuotationStatus)[keyof typeof SupplierQuotationStatus]
 
 
+export const RequestForQuotationStatus = {
+  DRAFT: 'DRAFT',
+  SENT: 'SENT',
+  RESPONDED: 'RESPONDED',
+  CLOSED: 'CLOSED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type RequestForQuotationStatus = (typeof RequestForQuotationStatus)[keyof typeof RequestForQuotationStatus]
+
+
 export const PurchaseOrderStatus = {
   DRAFT: 'DRAFT',
   APPROVED: 'APPROVED',

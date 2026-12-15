@@ -304,6 +304,7 @@ export type ProductWhereInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemListRelationFilter
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemListRelationFilter
   salesReturnItems?: Prisma.SalesReturnItemListRelationFilter
+  requestForQuotationItems?: Prisma.RequestForQuotationItemListRelationFilter
   category?: Prisma.XOR<Prisma.ProductCategoryNullableScalarRelationFilter, Prisma.ProductCategoryWhereInput> | null
   inventoryBalances?: Prisma.InventoryBalanceListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
@@ -342,6 +343,7 @@ export type ProductOrderByWithRelationInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemOrderByRelationAggregateInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemOrderByRelationAggregateInput
   salesReturnItems?: Prisma.SalesReturnItemOrderByRelationAggregateInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemOrderByRelationAggregateInput
   category?: Prisma.ProductCategoryOrderByWithRelationInput
   inventoryBalances?: Prisma.InventoryBalanceOrderByRelationAggregateInput
   inventoryMovements?: Prisma.InventoryMovementOrderByRelationAggregateInput
@@ -383,6 +385,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   salesInvoiceItems?: Prisma.SalesInvoiceItemListRelationFilter
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemListRelationFilter
   salesReturnItems?: Prisma.SalesReturnItemListRelationFilter
+  requestForQuotationItems?: Prisma.RequestForQuotationItemListRelationFilter
   category?: Prisma.XOR<Prisma.ProductCategoryNullableScalarRelationFilter, Prisma.ProductCategoryWhereInput> | null
   inventoryBalances?: Prisma.InventoryBalanceListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
@@ -462,6 +465,7 @@ export type ProductCreateInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -500,6 +504,7 @@ export type ProductUncheckedCreateInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -536,6 +541,7 @@ export type ProductUpdateInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -574,6 +580,7 @@ export type ProductUncheckedUpdateInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -863,6 +870,20 @@ export type ProductUpdateOneRequiredWithoutPurchaseRequestItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutPurchaseRequestItemsInput, Prisma.ProductUpdateWithoutPurchaseRequestItemsInput>, Prisma.ProductUncheckedUpdateWithoutPurchaseRequestItemsInput>
 }
 
+export type ProductCreateNestedOneWithoutRequestForQuotationItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutRequestForQuotationItemsInput, Prisma.ProductUncheckedCreateWithoutRequestForQuotationItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutRequestForQuotationItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutRequestForQuotationItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutRequestForQuotationItemsInput, Prisma.ProductUncheckedCreateWithoutRequestForQuotationItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutRequestForQuotationItemsInput
+  upsert?: Prisma.ProductUpsertWithoutRequestForQuotationItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutRequestForQuotationItemsInput, Prisma.ProductUpdateWithoutRequestForQuotationItemsInput>, Prisma.ProductUncheckedUpdateWithoutRequestForQuotationItemsInput>
+}
+
 export type ProductCreateNestedOneWithoutSupplierQuotationItemsInput = {
   create?: Prisma.XOR<Prisma.ProductCreateWithoutSupplierQuotationItemsInput, Prisma.ProductUncheckedCreateWithoutSupplierQuotationItemsInput>
   connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSupplierQuotationItemsInput
@@ -1073,6 +1094,7 @@ export type ProductCreateWithoutCategoryInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartCreateNestedManyWithoutProductInput
@@ -1109,6 +1131,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -1191,6 +1214,7 @@ export type ProductCreateWithoutInventoryBalancesInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartCreateNestedManyWithoutProductInput
@@ -1228,6 +1252,7 @@ export type ProductUncheckedCreateWithoutInventoryBalancesInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
   serviceInvoiceItems?: Prisma.ServiceInvoiceItemUncheckedCreateNestedManyWithoutProductInput
@@ -1279,6 +1304,7 @@ export type ProductUpdateWithoutInventoryBalancesInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUpdateManyWithoutProductNestedInput
@@ -1316,6 +1342,7 @@ export type ProductUncheckedUpdateWithoutInventoryBalancesInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
   serviceInvoiceItems?: Prisma.ServiceInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1351,6 +1378,7 @@ export type ProductCreateWithoutInventoryMovementsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartCreateNestedManyWithoutProductInput
@@ -1388,6 +1416,7 @@ export type ProductUncheckedCreateWithoutInventoryMovementsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
   serviceInvoiceItems?: Prisma.ServiceInvoiceItemUncheckedCreateNestedManyWithoutProductInput
@@ -1439,6 +1468,7 @@ export type ProductUpdateWithoutInventoryMovementsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUpdateManyWithoutProductNestedInput
@@ -1476,6 +1506,7 @@ export type ProductUncheckedUpdateWithoutInventoryMovementsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
   serviceInvoiceItems?: Prisma.ServiceInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1511,6 +1542,7 @@ export type ProductCreateWithoutFinishedBomInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -1548,6 +1580,7 @@ export type ProductUncheckedCreateWithoutFinishedBomInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -1599,6 +1632,7 @@ export type ProductUpdateWithoutFinishedBomInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -1636,6 +1670,7 @@ export type ProductUncheckedUpdateWithoutFinishedBomInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -1671,6 +1706,7 @@ export type ProductCreateWithoutBomComponentsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -1708,6 +1744,7 @@ export type ProductUncheckedCreateWithoutBomComponentsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -1759,6 +1796,7 @@ export type ProductUpdateWithoutBomComponentsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -1796,6 +1834,7 @@ export type ProductUncheckedUpdateWithoutBomComponentsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -1831,6 +1870,7 @@ export type ProductCreateWithoutAssemblyOutputsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -1868,6 +1908,7 @@ export type ProductUncheckedCreateWithoutAssemblyOutputsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -1919,6 +1960,7 @@ export type ProductUpdateWithoutAssemblyOutputsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -1956,6 +1998,7 @@ export type ProductUncheckedUpdateWithoutAssemblyOutputsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -1991,6 +2034,7 @@ export type ProductCreateWithoutAssemblyComponentsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -2028,6 +2072,7 @@ export type ProductUncheckedCreateWithoutAssemblyComponentsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -2079,6 +2124,7 @@ export type ProductUpdateWithoutAssemblyComponentsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -2116,6 +2162,7 @@ export type ProductUncheckedUpdateWithoutAssemblyComponentsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -2150,6 +2197,7 @@ export type ProductCreateWithoutPurchaseRequestItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -2187,6 +2235,7 @@ export type ProductUncheckedCreateWithoutPurchaseRequestItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -2238,6 +2287,7 @@ export type ProductUpdateWithoutPurchaseRequestItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -2264,6 +2314,171 @@ export type ProductUncheckedUpdateWithoutPurchaseRequestItemsInput = {
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplierQuotationItems?: Prisma.SupplierQuotationItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  receivingItems?: Prisma.ReceivingItemUncheckedUpdateManyWithoutProductNestedInput
+  purchaseInvoiceItems?: Prisma.PurchaseInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  salesInquiryItems?: Prisma.SalesInquiryItemUncheckedUpdateManyWithoutProductNestedInput
+  salesQuotationItems?: Prisma.SalesQuotationItemUncheckedUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedUpdateManyWithoutProductNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
+  salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
+  salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
+  serviceInvoiceItems?: Prisma.ServiceInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
+  finishedBom?: Prisma.BillOfMaterialUncheckedUpdateOneWithoutProductNestedInput
+  bomComponents?: Prisma.BillOfMaterialItemUncheckedUpdateManyWithoutComponentProductNestedInput
+  assemblyOutputs?: Prisma.AssemblyUncheckedUpdateManyWithoutFinishedProductNestedInput
+  assemblyComponents?: Prisma.AssemblyComponentUncheckedUpdateManyWithoutComponentProductNestedInput
+}
+
+export type ProductCreateWithoutRequestForQuotationItemsInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  brand?: string | null
+  model?: string | null
+  unit?: string
+  defaultSellingPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultCostPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  trackInventory?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseRequestItems?: Prisma.PurchaseRequestItemCreateNestedManyWithoutProductInput
+  supplierQuotationItems?: Prisma.SupplierQuotationItemCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemCreateNestedManyWithoutProductInput
+  receivingItems?: Prisma.ReceivingItemCreateNestedManyWithoutProductInput
+  purchaseInvoiceItems?: Prisma.PurchaseInvoiceItemCreateNestedManyWithoutProductInput
+  salesInquiryItems?: Prisma.SalesInquiryItemCreateNestedManyWithoutProductInput
+  salesQuotationItems?: Prisma.SalesQuotationItemCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemCreateNestedManyWithoutProductInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
+  salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
+  inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
+  salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
+  inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  serviceJobParts?: Prisma.ServiceJobPartCreateNestedManyWithoutProductInput
+  serviceInvoiceItems?: Prisma.ServiceInvoiceItemCreateNestedManyWithoutProductInput
+  finishedBom?: Prisma.BillOfMaterialCreateNestedOneWithoutProductInput
+  bomComponents?: Prisma.BillOfMaterialItemCreateNestedManyWithoutComponentProductInput
+  assemblyOutputs?: Prisma.AssemblyCreateNestedManyWithoutFinishedProductInput
+  assemblyComponents?: Prisma.AssemblyComponentCreateNestedManyWithoutComponentProductInput
+}
+
+export type ProductUncheckedCreateWithoutRequestForQuotationItemsInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  brand?: string | null
+  model?: string | null
+  unit?: string
+  defaultSellingPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultCostPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  trackInventory?: boolean
+  categoryId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseRequestItems?: Prisma.PurchaseRequestItemUncheckedCreateNestedManyWithoutProductInput
+  supplierQuotationItems?: Prisma.SupplierQuotationItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedCreateNestedManyWithoutProductInput
+  receivingItems?: Prisma.ReceivingItemUncheckedCreateNestedManyWithoutProductInput
+  purchaseInvoiceItems?: Prisma.PurchaseInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  salesInquiryItems?: Prisma.SalesInquiryItemUncheckedCreateNestedManyWithoutProductInput
+  salesQuotationItems?: Prisma.SalesQuotationItemUncheckedCreateNestedManyWithoutProductInput
+  salesOrderItems?: Prisma.SalesOrderItemUncheckedCreateNestedManyWithoutProductInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
+  salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
+  salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
+  serviceInvoiceItems?: Prisma.ServiceInvoiceItemUncheckedCreateNestedManyWithoutProductInput
+  finishedBom?: Prisma.BillOfMaterialUncheckedCreateNestedOneWithoutProductInput
+  bomComponents?: Prisma.BillOfMaterialItemUncheckedCreateNestedManyWithoutComponentProductInput
+  assemblyOutputs?: Prisma.AssemblyUncheckedCreateNestedManyWithoutFinishedProductInput
+  assemblyComponents?: Prisma.AssemblyComponentUncheckedCreateNestedManyWithoutComponentProductInput
+}
+
+export type ProductCreateOrConnectWithoutRequestForQuotationItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutRequestForQuotationItemsInput, Prisma.ProductUncheckedCreateWithoutRequestForQuotationItemsInput>
+}
+
+export type ProductUpsertWithoutRequestForQuotationItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutRequestForQuotationItemsInput, Prisma.ProductUncheckedUpdateWithoutRequestForQuotationItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutRequestForQuotationItemsInput, Prisma.ProductUncheckedCreateWithoutRequestForQuotationItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutRequestForQuotationItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutRequestForQuotationItemsInput, Prisma.ProductUncheckedUpdateWithoutRequestForQuotationItemsInput>
+}
+
+export type ProductUpdateWithoutRequestForQuotationItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultSellingPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultCostPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseRequestItems?: Prisma.PurchaseRequestItemUpdateManyWithoutProductNestedInput
+  supplierQuotationItems?: Prisma.SupplierQuotationItemUpdateManyWithoutProductNestedInput
+  purchaseOrderItems?: Prisma.PurchaseOrderItemUpdateManyWithoutProductNestedInput
+  receivingItems?: Prisma.ReceivingItemUpdateManyWithoutProductNestedInput
+  purchaseInvoiceItems?: Prisma.PurchaseInvoiceItemUpdateManyWithoutProductNestedInput
+  salesInquiryItems?: Prisma.SalesInquiryItemUpdateManyWithoutProductNestedInput
+  salesQuotationItems?: Prisma.SalesQuotationItemUpdateManyWithoutProductNestedInput
+  salesOrderItems?: Prisma.SalesOrderItemUpdateManyWithoutProductNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
+  salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
+  inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
+  salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  serviceJobParts?: Prisma.ServiceJobPartUpdateManyWithoutProductNestedInput
+  serviceInvoiceItems?: Prisma.ServiceInvoiceItemUpdateManyWithoutProductNestedInput
+  finishedBom?: Prisma.BillOfMaterialUpdateOneWithoutProductNestedInput
+  bomComponents?: Prisma.BillOfMaterialItemUpdateManyWithoutComponentProductNestedInput
+  assemblyOutputs?: Prisma.AssemblyUpdateManyWithoutFinishedProductNestedInput
+  assemblyComponents?: Prisma.AssemblyComponentUpdateManyWithoutComponentProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutRequestForQuotationItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultSellingPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultCostPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseRequestItems?: Prisma.PurchaseRequestItemUncheckedUpdateManyWithoutProductNestedInput
   supplierQuotationItems?: Prisma.SupplierQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   purchaseOrderItems?: Prisma.PurchaseOrderItemUncheckedUpdateManyWithoutProductNestedInput
   receivingItems?: Prisma.ReceivingItemUncheckedUpdateManyWithoutProductNestedInput
@@ -2310,6 +2525,7 @@ export type ProductCreateWithoutSupplierQuotationItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -2347,6 +2563,7 @@ export type ProductUncheckedCreateWithoutSupplierQuotationItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -2398,6 +2615,7 @@ export type ProductUpdateWithoutSupplierQuotationItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -2435,6 +2653,7 @@ export type ProductUncheckedUpdateWithoutSupplierQuotationItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -2470,6 +2689,7 @@ export type ProductCreateWithoutPurchaseOrderItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -2507,6 +2727,7 @@ export type ProductUncheckedCreateWithoutPurchaseOrderItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -2558,6 +2779,7 @@ export type ProductUpdateWithoutPurchaseOrderItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -2595,6 +2817,7 @@ export type ProductUncheckedUpdateWithoutPurchaseOrderItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -2630,6 +2853,7 @@ export type ProductCreateWithoutReceivingItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -2667,6 +2891,7 @@ export type ProductUncheckedCreateWithoutReceivingItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -2718,6 +2943,7 @@ export type ProductUpdateWithoutReceivingItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -2755,6 +2981,7 @@ export type ProductUncheckedUpdateWithoutReceivingItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -2790,6 +3017,7 @@ export type ProductCreateWithoutPurchaseInvoiceItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -2827,6 +3055,7 @@ export type ProductUncheckedCreateWithoutPurchaseInvoiceItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -2878,6 +3107,7 @@ export type ProductUpdateWithoutPurchaseInvoiceItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -2915,6 +3145,7 @@ export type ProductUncheckedUpdateWithoutPurchaseInvoiceItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -2950,6 +3181,7 @@ export type ProductCreateWithoutSalesInquiryItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -2987,6 +3219,7 @@ export type ProductUncheckedCreateWithoutSalesInquiryItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -3038,6 +3271,7 @@ export type ProductUpdateWithoutSalesInquiryItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -3075,6 +3309,7 @@ export type ProductUncheckedUpdateWithoutSalesInquiryItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -3110,6 +3345,7 @@ export type ProductCreateWithoutSalesQuotationItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -3147,6 +3383,7 @@ export type ProductUncheckedCreateWithoutSalesQuotationItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -3198,6 +3435,7 @@ export type ProductUpdateWithoutSalesQuotationItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -3235,6 +3473,7 @@ export type ProductUncheckedUpdateWithoutSalesQuotationItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -3270,6 +3509,7 @@ export type ProductCreateWithoutSalesOrderItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -3307,6 +3547,7 @@ export type ProductUncheckedCreateWithoutSalesOrderItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -3358,6 +3599,7 @@ export type ProductUpdateWithoutSalesOrderItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -3395,6 +3637,7 @@ export type ProductUncheckedUpdateWithoutSalesOrderItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -3430,6 +3673,7 @@ export type ProductCreateWithoutInventoryReservationsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -3467,6 +3711,7 @@ export type ProductUncheckedCreateWithoutInventoryReservationsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -3518,6 +3763,7 @@ export type ProductUpdateWithoutInventoryReservationsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -3555,6 +3801,7 @@ export type ProductUncheckedUpdateWithoutInventoryReservationsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -3590,6 +3837,7 @@ export type ProductCreateWithoutSalesInvoiceItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -3627,6 +3875,7 @@ export type ProductUncheckedCreateWithoutSalesInvoiceItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -3678,6 +3927,7 @@ export type ProductUpdateWithoutSalesInvoiceItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -3715,6 +3965,7 @@ export type ProductUncheckedUpdateWithoutSalesInvoiceItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -3750,6 +4001,7 @@ export type ProductCreateWithoutInventoryAdjustmentItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -3787,6 +4039,7 @@ export type ProductUncheckedCreateWithoutInventoryAdjustmentItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -3838,6 +4091,7 @@ export type ProductUpdateWithoutInventoryAdjustmentItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -3875,6 +4129,7 @@ export type ProductUncheckedUpdateWithoutInventoryAdjustmentItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -3911,6 +4166,7 @@ export type ProductCreateWithoutServiceJobPartsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -3948,6 +4204,7 @@ export type ProductUncheckedCreateWithoutServiceJobPartsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceInvoiceItems?: Prisma.ServiceInvoiceItemUncheckedCreateNestedManyWithoutProductInput
@@ -3999,6 +4256,7 @@ export type ProductUpdateWithoutServiceJobPartsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -4036,6 +4294,7 @@ export type ProductUncheckedUpdateWithoutServiceJobPartsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceInvoiceItems?: Prisma.ServiceInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
@@ -4071,6 +4330,7 @@ export type ProductCreateWithoutServiceInvoiceItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -4108,6 +4368,7 @@ export type ProductUncheckedCreateWithoutServiceInvoiceItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -4159,6 +4420,7 @@ export type ProductUpdateWithoutServiceInvoiceItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -4196,6 +4458,7 @@ export type ProductUncheckedUpdateWithoutServiceInvoiceItemsInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -4230,6 +4493,7 @@ export type ProductCreateWithoutSalesReturnItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
   salesInvoiceItems?: Prisma.SalesInvoiceItemCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemCreateNestedManyWithoutProductInput
   category?: Prisma.ProductCategoryCreateNestedOneWithoutProductsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -4267,6 +4531,7 @@ export type ProductUncheckedCreateWithoutSalesReturnItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedCreateNestedManyWithoutProductInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedCreateNestedManyWithoutProductInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedCreateNestedManyWithoutProductInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutProductInput
@@ -4318,6 +4583,7 @@ export type ProductUpdateWithoutSalesReturnItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   category?: Prisma.ProductCategoryUpdateOneWithoutProductsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -4355,6 +4621,7 @@ export type ProductUncheckedUpdateWithoutSalesReturnItemsInput = {
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -4407,6 +4674,7 @@ export type ProductUpdateWithoutCategoryInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUpdateManyWithoutProductNestedInput
@@ -4443,6 +4711,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   salesInvoiceItems?: Prisma.SalesInvoiceItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryAdjustmentItems?: Prisma.InventoryAdjustmentItemUncheckedUpdateManyWithoutProductNestedInput
   salesReturnItems?: Prisma.SalesReturnItemUncheckedUpdateManyWithoutProductNestedInput
+  requestForQuotationItems?: Prisma.RequestForQuotationItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
   serviceJobParts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutProductNestedInput
@@ -4487,6 +4756,7 @@ export type ProductCountOutputType = {
   salesInvoiceItems: number
   inventoryAdjustmentItems: number
   salesReturnItems: number
+  requestForQuotationItems: number
   inventoryBalances: number
   inventoryMovements: number
   serviceJobParts: number
@@ -4509,6 +4779,7 @@ export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   salesInvoiceItems?: boolean | ProductCountOutputTypeCountSalesInvoiceItemsArgs
   inventoryAdjustmentItems?: boolean | ProductCountOutputTypeCountInventoryAdjustmentItemsArgs
   salesReturnItems?: boolean | ProductCountOutputTypeCountSalesReturnItemsArgs
+  requestForQuotationItems?: boolean | ProductCountOutputTypeCountRequestForQuotationItemsArgs
   inventoryBalances?: boolean | ProductCountOutputTypeCountInventoryBalancesArgs
   inventoryMovements?: boolean | ProductCountOutputTypeCountInventoryMovementsArgs
   serviceJobParts?: boolean | ProductCountOutputTypeCountServiceJobPartsArgs
@@ -4615,6 +4886,13 @@ export type ProductCountOutputTypeCountSalesReturnItemsArgs<ExtArgs extends runt
 /**
  * ProductCountOutputType without action
  */
+export type ProductCountOutputTypeCountRequestForQuotationItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RequestForQuotationItemWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
 export type ProductCountOutputTypeCountInventoryBalancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.InventoryBalanceWhereInput
 }
@@ -4689,6 +4967,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   salesInvoiceItems?: boolean | Prisma.Product$salesInvoiceItemsArgs<ExtArgs>
   inventoryAdjustmentItems?: boolean | Prisma.Product$inventoryAdjustmentItemsArgs<ExtArgs>
   salesReturnItems?: boolean | Prisma.Product$salesReturnItemsArgs<ExtArgs>
+  requestForQuotationItems?: boolean | Prisma.Product$requestForQuotationItemsArgs<ExtArgs>
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
   inventoryBalances?: boolean | Prisma.Product$inventoryBalancesArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.Product$inventoryMovementsArgs<ExtArgs>
@@ -4768,6 +5047,7 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   salesInvoiceItems?: boolean | Prisma.Product$salesInvoiceItemsArgs<ExtArgs>
   inventoryAdjustmentItems?: boolean | Prisma.Product$inventoryAdjustmentItemsArgs<ExtArgs>
   salesReturnItems?: boolean | Prisma.Product$salesReturnItemsArgs<ExtArgs>
+  requestForQuotationItems?: boolean | Prisma.Product$requestForQuotationItemsArgs<ExtArgs>
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
   inventoryBalances?: boolean | Prisma.Product$inventoryBalancesArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.Product$inventoryMovementsArgs<ExtArgs>
@@ -4801,6 +5081,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     salesInvoiceItems: Prisma.$SalesInvoiceItemPayload<ExtArgs>[]
     inventoryAdjustmentItems: Prisma.$InventoryAdjustmentItemPayload<ExtArgs>[]
     salesReturnItems: Prisma.$SalesReturnItemPayload<ExtArgs>[]
+    requestForQuotationItems: Prisma.$RequestForQuotationItemPayload<ExtArgs>[]
     category: Prisma.$ProductCategoryPayload<ExtArgs> | null
     inventoryBalances: Prisma.$InventoryBalancePayload<ExtArgs>[]
     inventoryMovements: Prisma.$InventoryMovementPayload<ExtArgs>[]
@@ -5232,6 +5513,7 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   salesInvoiceItems<T extends Prisma.Product$salesInvoiceItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$salesInvoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesInvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryAdjustmentItems<T extends Prisma.Product$inventoryAdjustmentItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$inventoryAdjustmentItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryAdjustmentItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salesReturnItems<T extends Prisma.Product$salesReturnItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$salesReturnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesReturnItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requestForQuotationItems<T extends Prisma.Product$requestForQuotationItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$requestForQuotationItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestForQuotationItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   category<T extends Prisma.Product$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$categoryArgs<ExtArgs>>): Prisma.Prisma__ProductCategoryClient<runtime.Types.Result.GetResult<Prisma.$ProductCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   inventoryBalances<T extends Prisma.Product$inventoryBalancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$inventoryBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryMovements<T extends Prisma.Product$inventoryMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$inventoryMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5970,6 +6252,30 @@ export type Product$salesReturnItemsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.SalesReturnItemScalarFieldEnum | Prisma.SalesReturnItemScalarFieldEnum[]
+}
+
+/**
+ * Product.requestForQuotationItems
+ */
+export type Product$requestForQuotationItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequestForQuotationItem
+   */
+  select?: Prisma.RequestForQuotationItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequestForQuotationItem
+   */
+  omit?: Prisma.RequestForQuotationItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequestForQuotationItemInclude<ExtArgs> | null
+  where?: Prisma.RequestForQuotationItemWhereInput
+  orderBy?: Prisma.RequestForQuotationItemOrderByWithRelationInput | Prisma.RequestForQuotationItemOrderByWithRelationInput[]
+  cursor?: Prisma.RequestForQuotationItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RequestForQuotationItemScalarFieldEnum | Prisma.RequestForQuotationItemScalarFieldEnum[]
 }
 
 /**

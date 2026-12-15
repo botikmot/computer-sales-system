@@ -53,6 +53,14 @@ enum SupplierQuotationStatus {
   CANCELLED
 }
 
+enum RequestForQuotationStatus {
+  DRAFT
+  SENT
+  RESPONDED
+  CLOSED
+  CANCELLED
+}
+
 enum PurchaseOrderStatus {
   DRAFT
   APPROVED
@@ -300,6 +308,7 @@ model Branch {
   bankReconciliations   BankReconciliation[]
   pettyCashFunds        PettyCashFund[]
   salesReturns          SalesReturn[]
+  requestForQuotations  RequestForQuotation[]
 
   users              User[]
   inventoryBalances  InventoryBalance[]
@@ -341,6 +350,7 @@ model User {
   pettyCashVouchersCreated       PettyCashVoucher[]       @relation("PettyCashVouchersCreated")
   pettyCashReplenishmentsCreated PettyCashReplenishment[] @relation("PettyCashReplenishmentsCreated")
   salesReturnsCreated            SalesReturn[]            @relation("SalesReturnsCreated")
+  requestForQuotationsCreated    RequestForQuotation[]    @relation("RequestForQuotationCreatedBy")
 
   serviceJobsAsTechnician ServiceJob[]     @relation("ServiceJobsTechnician")
   serviceInvoicesCreated  ServiceInvoice[] @relation("ServiceInvoicesCreated")
@@ -383,22 +393,23 @@ model Customer {
 }
 
 model Supplier {
-  id                 String              @id @default(uuid())
-  code               String              @unique
-  name               String
-  contactPerson      String?
-  contactNumber      String?
-  email              String?
-  address            String?
-  taxId              String?
-  isActive           Boolean             @default(true)
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
-  supplierQuotations SupplierQuotation[]
-  purchaseOrders     PurchaseOrder[]
-  purchaseInvoices   PurchaseInvoice[]
-  accountsPayables   AccountsPayable[]
-  supplierPayments   SupplierPayment[]
+  id                   String                @id @default(uuid())
+  code                 String                @unique
+  name                 String
+  contactPerson        String?
+  contactNumber        String?
+  email                String?
+  address              String?
+  taxId                String?
+  isActive             Boolean               @default(true)
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  supplierQuotations   SupplierQuotation[]
+  purchaseOrders       PurchaseOrder[]
+  purchaseInvoices     PurchaseInvoice[]
+  accountsPayables     AccountsPayable[]
+  supplierPayments     SupplierPayment[]
+  requestForQuotations RequestForQuotation[]
 
   @@index([name])
   @@index([isActive])
@@ -440,6 +451,7 @@ model Product {
   salesInvoiceItems        SalesInvoiceItem[]
   inventoryAdjustmentItems InventoryAdjustmentItem[]
   salesReturnItems         SalesReturnItem[]
+  requestForQuotationItems RequestForQuotationItem[]
 
   categoryId String?
   category   ProductCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
@@ -602,8 +614,9 @@ model PurchaseRequest {
 
   items PurchaseRequestItem[]
 
-  supplierQuotations SupplierQuotation[]
-  purchaseOrders     PurchaseOrder[]
+  supplierQuotations   SupplierQuotation[]
+  purchaseOrders       PurchaseOrder[]
+  requestForQuotations RequestForQuotation[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -627,12 +640,63 @@ model PurchaseRequestItem {
   @@index([productId])
 }
 
-model SupplierQuotation {
-  id                String  @id @default(uuid())
-  quotationNo       String  @unique
+model RequestForQuotation {
+  id                String @id @default(uuid())
+  rfqNo             String @unique
   branchId          String
   supplierId        String
-  purchaseRequestId String?
+  purchaseRequestId String
+
+  status RequestForQuotationStatus @default(DRAFT)
+
+  issueDate DateTime  @default(now())
+  dueDate   DateTime?
+  notes     String?
+
+  branch          Branch          @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  supplier        Supplier        @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  purchaseRequest PurchaseRequest @relation(fields: [purchaseRequestId], references: [id], onDelete: Restrict)
+
+  createdById String?
+  createdBy   User?   @relation("RequestForQuotationCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  items RequestForQuotationItem[]
+
+  supplierQuotation SupplierQuotation?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([branchId])
+  @@index([supplierId])
+  @@index([purchaseRequestId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model RequestForQuotationItem {
+  id                    String @id @default(uuid())
+  requestForQuotationId String
+  productId             String
+
+  quantity Int
+  notes    String?
+
+  requestForQuotation RequestForQuotation @relation(fields: [requestForQuotationId], references: [id], onDelete: Cascade)
+  product             Product             @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([requestForQuotationId, productId])
+  @@index([requestForQuotationId])
+  @@index([productId])
+}
+
+model SupplierQuotation {
+  id                    String  @id @default(uuid())
+  quotationNo           String  @unique
+  branchId              String
+  supplierId            String
+  purchaseRequestId     String?
+  requestForQuotationId String? @unique
 
   status SupplierQuotationStatus @default(DRAFT)
 
@@ -645,9 +709,10 @@ model SupplierQuotation {
   tax      Decimal @default(0) @db.Decimal(12, 2)
   total    Decimal @default(0) @db.Decimal(12, 2)
 
-  branch          Branch           @relation(fields: [branchId], references: [id], onDelete: Restrict)
-  supplier        Supplier         @relation(fields: [supplierId], references: [id], onDelete: Restrict)
-  purchaseRequest PurchaseRequest? @relation(fields: [purchaseRequestId], references: [id], onDelete: SetNull)
+  branch              Branch               @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  supplier            Supplier             @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  purchaseRequest     PurchaseRequest?     @relation(fields: [purchaseRequestId], references: [id], onDelete: SetNull)
+  requestForQuotation RequestForQuotation? @relation(fields: [requestForQuotationId], references: [id], onDelete: SetNull)
 
   createdById String?
   createdBy   User?   @relation("SupplierQuotationCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
@@ -1862,14 +1927,14 @@ model SalesReturnItem {
 }
 
 model RolePermission {
-  id           String   @id @default(uuid())
-  role         UserRole
+  id            String   @id @default(uuid())
+  role          UserRole
   permissionKey String
-  isAllowed    Boolean  @default(false)
+  isAllowed     Boolean  @default(false)
 
-  updatedById  String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@unique([role, permissionKey])
   @@index([role])

@@ -235,6 +235,7 @@ export type SupplierWhereInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceListRelationFilter
   accountsPayables?: Prisma.AccountsPayableListRelationFilter
   supplierPayments?: Prisma.SupplierPaymentListRelationFilter
+  requestForQuotations?: Prisma.RequestForQuotationListRelationFilter
 }
 
 export type SupplierOrderByWithRelationInput = {
@@ -254,6 +255,7 @@ export type SupplierOrderByWithRelationInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceOrderByRelationAggregateInput
   accountsPayables?: Prisma.AccountsPayableOrderByRelationAggregateInput
   supplierPayments?: Prisma.SupplierPaymentOrderByRelationAggregateInput
+  requestForQuotations?: Prisma.RequestForQuotationOrderByRelationAggregateInput
 }
 
 export type SupplierWhereUniqueInput = Prisma.AtLeast<{
@@ -276,6 +278,7 @@ export type SupplierWhereUniqueInput = Prisma.AtLeast<{
   purchaseInvoices?: Prisma.PurchaseInvoiceListRelationFilter
   accountsPayables?: Prisma.AccountsPayableListRelationFilter
   supplierPayments?: Prisma.SupplierPaymentListRelationFilter
+  requestForQuotations?: Prisma.RequestForQuotationListRelationFilter
 }, "id" | "code">
 
 export type SupplierOrderByWithAggregationInput = {
@@ -329,6 +332,7 @@ export type SupplierCreateInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateInput = {
@@ -348,6 +352,7 @@ export type SupplierUncheckedCreateInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableUncheckedCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUpdateInput = {
@@ -367,6 +372,7 @@ export type SupplierUpdateInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateInput = {
@@ -386,6 +392,7 @@ export type SupplierUncheckedUpdateInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUncheckedUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateManyInput = {
@@ -477,6 +484,20 @@ export type SupplierScalarRelationFilter = {
   isNot?: Prisma.SupplierWhereInput
 }
 
+export type SupplierCreateNestedOneWithoutRequestForQuotationsInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutRequestForQuotationsInput, Prisma.SupplierUncheckedCreateWithoutRequestForQuotationsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutRequestForQuotationsInput
+  connect?: Prisma.SupplierWhereUniqueInput
+}
+
+export type SupplierUpdateOneRequiredWithoutRequestForQuotationsNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutRequestForQuotationsInput, Prisma.SupplierUncheckedCreateWithoutRequestForQuotationsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutRequestForQuotationsInput
+  upsert?: Prisma.SupplierUpsertWithoutRequestForQuotationsInput
+  connect?: Prisma.SupplierWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutRequestForQuotationsInput, Prisma.SupplierUpdateWithoutRequestForQuotationsInput>, Prisma.SupplierUncheckedUpdateWithoutRequestForQuotationsInput>
+}
+
 export type SupplierCreateNestedOneWithoutSupplierQuotationsInput = {
   create?: Prisma.XOR<Prisma.SupplierCreateWithoutSupplierQuotationsInput, Prisma.SupplierUncheckedCreateWithoutSupplierQuotationsInput>
   connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutSupplierQuotationsInput
@@ -547,6 +568,98 @@ export type SupplierUpdateOneRequiredWithoutSupplierPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutSupplierPaymentsInput, Prisma.SupplierUpdateWithoutSupplierPaymentsInput>, Prisma.SupplierUncheckedUpdateWithoutSupplierPaymentsInput>
 }
 
+export type SupplierCreateWithoutRequestForQuotationsInput = {
+  id?: string
+  code: string
+  name: string
+  contactPerson?: string | null
+  contactNumber?: string | null
+  email?: string | null
+  address?: string | null
+  taxId?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supplierQuotations?: Prisma.SupplierQuotationCreateNestedManyWithoutSupplierInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
+  purchaseInvoices?: Prisma.PurchaseInvoiceCreateNestedManyWithoutSupplierInput
+  accountsPayables?: Prisma.AccountsPayableCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierUncheckedCreateWithoutRequestForQuotationsInput = {
+  id?: string
+  code: string
+  name: string
+  contactPerson?: string | null
+  contactNumber?: string | null
+  email?: string | null
+  address?: string | null
+  taxId?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supplierQuotations?: Prisma.SupplierQuotationUncheckedCreateNestedManyWithoutSupplierInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
+  purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedCreateNestedManyWithoutSupplierInput
+  accountsPayables?: Prisma.AccountsPayableUncheckedCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierCreateOrConnectWithoutRequestForQuotationsInput = {
+  where: Prisma.SupplierWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutRequestForQuotationsInput, Prisma.SupplierUncheckedCreateWithoutRequestForQuotationsInput>
+}
+
+export type SupplierUpsertWithoutRequestForQuotationsInput = {
+  update: Prisma.XOR<Prisma.SupplierUpdateWithoutRequestForQuotationsInput, Prisma.SupplierUncheckedUpdateWithoutRequestForQuotationsInput>
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutRequestForQuotationsInput, Prisma.SupplierUncheckedCreateWithoutRequestForQuotationsInput>
+  where?: Prisma.SupplierWhereInput
+}
+
+export type SupplierUpdateToOneWithWhereWithoutRequestForQuotationsInput = {
+  where?: Prisma.SupplierWhereInput
+  data: Prisma.XOR<Prisma.SupplierUpdateWithoutRequestForQuotationsInput, Prisma.SupplierUncheckedUpdateWithoutRequestForQuotationsInput>
+}
+
+export type SupplierUpdateWithoutRequestForQuotationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPerson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplierQuotations?: Prisma.SupplierQuotationUpdateManyWithoutSupplierNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
+  purchaseInvoices?: Prisma.PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
+  accountsPayables?: Prisma.AccountsPayableUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierUncheckedUpdateWithoutRequestForQuotationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPerson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplierQuotations?: Prisma.SupplierQuotationUncheckedUpdateManyWithoutSupplierNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
+  purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
+  accountsPayables?: Prisma.AccountsPayableUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+}
+
 export type SupplierCreateWithoutSupplierQuotationsInput = {
   id?: string
   code: string
@@ -563,6 +676,7 @@ export type SupplierCreateWithoutSupplierQuotationsInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutSupplierQuotationsInput = {
@@ -581,6 +695,7 @@ export type SupplierUncheckedCreateWithoutSupplierQuotationsInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableUncheckedCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutSupplierQuotationsInput = {
@@ -615,6 +730,7 @@ export type SupplierUpdateWithoutSupplierQuotationsInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutSupplierQuotationsInput = {
@@ -633,6 +749,7 @@ export type SupplierUncheckedUpdateWithoutSupplierQuotationsInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUncheckedUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateWithoutPurchaseOrdersInput = {
@@ -651,6 +768,7 @@ export type SupplierCreateWithoutPurchaseOrdersInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutPurchaseOrdersInput = {
@@ -669,6 +787,7 @@ export type SupplierUncheckedCreateWithoutPurchaseOrdersInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableUncheckedCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutPurchaseOrdersInput = {
@@ -703,6 +822,7 @@ export type SupplierUpdateWithoutPurchaseOrdersInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutPurchaseOrdersInput = {
@@ -721,6 +841,7 @@ export type SupplierUncheckedUpdateWithoutPurchaseOrdersInput = {
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUncheckedUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateWithoutPurchaseInvoicesInput = {
@@ -739,6 +860,7 @@ export type SupplierCreateWithoutPurchaseInvoicesInput = {
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutPurchaseInvoicesInput = {
@@ -757,6 +879,7 @@ export type SupplierUncheckedCreateWithoutPurchaseInvoicesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableUncheckedCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutPurchaseInvoicesInput = {
@@ -791,6 +914,7 @@ export type SupplierUpdateWithoutPurchaseInvoicesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutPurchaseInvoicesInput = {
@@ -809,6 +933,7 @@ export type SupplierUncheckedUpdateWithoutPurchaseInvoicesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUncheckedUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateWithoutAccountsPayablesInput = {
@@ -827,6 +952,7 @@ export type SupplierCreateWithoutAccountsPayablesInput = {
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
   purchaseInvoices?: Prisma.PurchaseInvoiceCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutAccountsPayablesInput = {
@@ -845,6 +971,7 @@ export type SupplierUncheckedCreateWithoutAccountsPayablesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedCreateNestedManyWithoutSupplierInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutAccountsPayablesInput = {
@@ -879,6 +1006,7 @@ export type SupplierUpdateWithoutAccountsPayablesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
   purchaseInvoices?: Prisma.PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutAccountsPayablesInput = {
@@ -897,6 +1025,7 @@ export type SupplierUncheckedUpdateWithoutAccountsPayablesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
   supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateWithoutSupplierPaymentsInput = {
@@ -915,6 +1044,7 @@ export type SupplierCreateWithoutSupplierPaymentsInput = {
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
   purchaseInvoices?: Prisma.PurchaseInvoiceCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutSupplierPaymentsInput = {
@@ -933,6 +1063,7 @@ export type SupplierUncheckedCreateWithoutSupplierPaymentsInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedCreateNestedManyWithoutSupplierInput
   accountsPayables?: Prisma.AccountsPayableUncheckedCreateNestedManyWithoutSupplierInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutSupplierPaymentsInput = {
@@ -967,6 +1098,7 @@ export type SupplierUpdateWithoutSupplierPaymentsInput = {
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
   purchaseInvoices?: Prisma.PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutSupplierPaymentsInput = {
@@ -985,6 +1117,7 @@ export type SupplierUncheckedUpdateWithoutSupplierPaymentsInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
   purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
   accountsPayables?: Prisma.AccountsPayableUncheckedUpdateManyWithoutSupplierNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 
@@ -998,6 +1131,7 @@ export type SupplierCountOutputType = {
   purchaseInvoices: number
   accountsPayables: number
   supplierPayments: number
+  requestForQuotations: number
 }
 
 export type SupplierCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1006,6 +1140,7 @@ export type SupplierCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   purchaseInvoices?: boolean | SupplierCountOutputTypeCountPurchaseInvoicesArgs
   accountsPayables?: boolean | SupplierCountOutputTypeCountAccountsPayablesArgs
   supplierPayments?: boolean | SupplierCountOutputTypeCountSupplierPaymentsArgs
+  requestForQuotations?: boolean | SupplierCountOutputTypeCountRequestForQuotationsArgs
 }
 
 /**
@@ -1053,6 +1188,13 @@ export type SupplierCountOutputTypeCountSupplierPaymentsArgs<ExtArgs extends run
   where?: Prisma.SupplierPaymentWhereInput
 }
 
+/**
+ * SupplierCountOutputType without action
+ */
+export type SupplierCountOutputTypeCountRequestForQuotationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RequestForQuotationWhereInput
+}
+
 
 export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1071,6 +1213,7 @@ export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   purchaseInvoices?: boolean | Prisma.Supplier$purchaseInvoicesArgs<ExtArgs>
   accountsPayables?: boolean | Prisma.Supplier$accountsPayablesArgs<ExtArgs>
   supplierPayments?: boolean | Prisma.Supplier$supplierPaymentsArgs<ExtArgs>
+  requestForQuotations?: boolean | Prisma.Supplier$requestForQuotationsArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplier"]>
 
@@ -1123,6 +1266,7 @@ export type SupplierInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   purchaseInvoices?: boolean | Prisma.Supplier$purchaseInvoicesArgs<ExtArgs>
   accountsPayables?: boolean | Prisma.Supplier$accountsPayablesArgs<ExtArgs>
   supplierPayments?: boolean | Prisma.Supplier$supplierPaymentsArgs<ExtArgs>
+  requestForQuotations?: boolean | Prisma.Supplier$requestForQuotationsArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SupplierIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1136,6 +1280,7 @@ export type $SupplierPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     purchaseInvoices: Prisma.$PurchaseInvoicePayload<ExtArgs>[]
     accountsPayables: Prisma.$AccountsPayablePayload<ExtArgs>[]
     supplierPayments: Prisma.$SupplierPaymentPayload<ExtArgs>[]
+    requestForQuotations: Prisma.$RequestForQuotationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1548,6 +1693,7 @@ export interface Prisma__SupplierClient<T, Null = never, ExtArgs extends runtime
   purchaseInvoices<T extends Prisma.Supplier$purchaseInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$purchaseInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accountsPayables<T extends Prisma.Supplier$accountsPayablesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$accountsPayablesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountsPayablePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   supplierPayments<T extends Prisma.Supplier$supplierPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$supplierPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requestForQuotations<T extends Prisma.Supplier$requestForQuotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$requestForQuotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestForQuotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2098,6 +2244,30 @@ export type Supplier$supplierPaymentsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.SupplierPaymentScalarFieldEnum | Prisma.SupplierPaymentScalarFieldEnum[]
+}
+
+/**
+ * Supplier.requestForQuotations
+ */
+export type Supplier$requestForQuotationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequestForQuotation
+   */
+  select?: Prisma.RequestForQuotationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequestForQuotation
+   */
+  omit?: Prisma.RequestForQuotationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequestForQuotationInclude<ExtArgs> | null
+  where?: Prisma.RequestForQuotationWhereInput
+  orderBy?: Prisma.RequestForQuotationOrderByWithRelationInput | Prisma.RequestForQuotationOrderByWithRelationInput[]
+  cursor?: Prisma.RequestForQuotationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RequestForQuotationScalarFieldEnum | Prisma.RequestForQuotationScalarFieldEnum[]
 }
 
 /**

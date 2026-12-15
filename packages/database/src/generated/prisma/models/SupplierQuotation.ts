@@ -46,6 +46,7 @@ export type SupplierQuotationMinAggregateOutputType = {
   branchId: string | null
   supplierId: string | null
   purchaseRequestId: string | null
+  requestForQuotationId: string | null
   status: $Enums.SupplierQuotationStatus | null
   quotationDate: Date | null
   validUntil: Date | null
@@ -65,6 +66,7 @@ export type SupplierQuotationMaxAggregateOutputType = {
   branchId: string | null
   supplierId: string | null
   purchaseRequestId: string | null
+  requestForQuotationId: string | null
   status: $Enums.SupplierQuotationStatus | null
   quotationDate: Date | null
   validUntil: Date | null
@@ -84,6 +86,7 @@ export type SupplierQuotationCountAggregateOutputType = {
   branchId: number
   supplierId: number
   purchaseRequestId: number
+  requestForQuotationId: number
   status: number
   quotationDate: number
   validUntil: number
@@ -119,6 +122,7 @@ export type SupplierQuotationMinAggregateInputType = {
   branchId?: true
   supplierId?: true
   purchaseRequestId?: true
+  requestForQuotationId?: true
   status?: true
   quotationDate?: true
   validUntil?: true
@@ -138,6 +142,7 @@ export type SupplierQuotationMaxAggregateInputType = {
   branchId?: true
   supplierId?: true
   purchaseRequestId?: true
+  requestForQuotationId?: true
   status?: true
   quotationDate?: true
   validUntil?: true
@@ -157,6 +162,7 @@ export type SupplierQuotationCountAggregateInputType = {
   branchId?: true
   supplierId?: true
   purchaseRequestId?: true
+  requestForQuotationId?: true
   status?: true
   quotationDate?: true
   validUntil?: true
@@ -263,6 +269,7 @@ export type SupplierQuotationGroupByOutputType = {
   branchId: string
   supplierId: string
   purchaseRequestId: string | null
+  requestForQuotationId: string | null
   status: $Enums.SupplierQuotationStatus
   quotationDate: Date
   validUntil: Date | null
@@ -305,6 +312,7 @@ export type SupplierQuotationWhereInput = {
   branchId?: Prisma.StringFilter<"SupplierQuotation"> | string
   supplierId?: Prisma.StringFilter<"SupplierQuotation"> | string
   purchaseRequestId?: Prisma.StringNullableFilter<"SupplierQuotation"> | string | null
+  requestForQuotationId?: Prisma.StringNullableFilter<"SupplierQuotation"> | string | null
   status?: Prisma.EnumSupplierQuotationStatusFilter<"SupplierQuotation"> | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFilter<"SupplierQuotation"> | Date | string
   validUntil?: Prisma.DateTimeNullableFilter<"SupplierQuotation"> | Date | string | null
@@ -319,6 +327,7 @@ export type SupplierQuotationWhereInput = {
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   purchaseRequest?: Prisma.XOR<Prisma.PurchaseRequestNullableScalarRelationFilter, Prisma.PurchaseRequestWhereInput> | null
+  requestForQuotation?: Prisma.XOR<Prisma.RequestForQuotationNullableScalarRelationFilter, Prisma.RequestForQuotationWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.SupplierQuotationItemListRelationFilter
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
@@ -330,6 +339,7 @@ export type SupplierQuotationOrderByWithRelationInput = {
   branchId?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
   purchaseRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestForQuotationId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   quotationDate?: Prisma.SortOrder
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -344,6 +354,7 @@ export type SupplierQuotationOrderByWithRelationInput = {
   branch?: Prisma.BranchOrderByWithRelationInput
   supplier?: Prisma.SupplierOrderByWithRelationInput
   purchaseRequest?: Prisma.PurchaseRequestOrderByWithRelationInput
+  requestForQuotation?: Prisma.RequestForQuotationOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   items?: Prisma.SupplierQuotationItemOrderByRelationAggregateInput
   purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
@@ -352,6 +363,7 @@ export type SupplierQuotationOrderByWithRelationInput = {
 export type SupplierQuotationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   quotationNo?: string
+  requestForQuotationId?: string
   AND?: Prisma.SupplierQuotationWhereInput | Prisma.SupplierQuotationWhereInput[]
   OR?: Prisma.SupplierQuotationWhereInput[]
   NOT?: Prisma.SupplierQuotationWhereInput | Prisma.SupplierQuotationWhereInput[]
@@ -372,10 +384,11 @@ export type SupplierQuotationWhereUniqueInput = Prisma.AtLeast<{
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
   purchaseRequest?: Prisma.XOR<Prisma.PurchaseRequestNullableScalarRelationFilter, Prisma.PurchaseRequestWhereInput> | null
+  requestForQuotation?: Prisma.XOR<Prisma.RequestForQuotationNullableScalarRelationFilter, Prisma.RequestForQuotationWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.SupplierQuotationItemListRelationFilter
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
-}, "id" | "quotationNo">
+}, "id" | "quotationNo" | "requestForQuotationId">
 
 export type SupplierQuotationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -383,6 +396,7 @@ export type SupplierQuotationOrderByWithAggregationInput = {
   branchId?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
   purchaseRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestForQuotationId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   quotationDate?: Prisma.SortOrder
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -410,6 +424,7 @@ export type SupplierQuotationScalarWhereWithAggregatesInput = {
   branchId?: Prisma.StringWithAggregatesFilter<"SupplierQuotation"> | string
   supplierId?: Prisma.StringWithAggregatesFilter<"SupplierQuotation"> | string
   purchaseRequestId?: Prisma.StringNullableWithAggregatesFilter<"SupplierQuotation"> | string | null
+  requestForQuotationId?: Prisma.StringNullableWithAggregatesFilter<"SupplierQuotation"> | string | null
   status?: Prisma.EnumSupplierQuotationStatusWithAggregatesFilter<"SupplierQuotation"> | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeWithAggregatesFilter<"SupplierQuotation"> | Date | string
   validUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"SupplierQuotation"> | Date | string | null
@@ -439,6 +454,7 @@ export type SupplierQuotationCreateInput = {
   branch: Prisma.BranchCreateNestedOneWithoutSupplierQuotationsInput
   supplier: Prisma.SupplierCreateNestedOneWithoutSupplierQuotationsInput
   purchaseRequest?: Prisma.PurchaseRequestCreateNestedOneWithoutSupplierQuotationsInput
+  requestForQuotation?: Prisma.RequestForQuotationCreateNestedOneWithoutSupplierQuotationInput
   createdBy?: Prisma.UserCreateNestedOneWithoutSupplierQuotationsCreatedInput
   items?: Prisma.SupplierQuotationItemCreateNestedManyWithoutSupplierQuotationInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierQuotationInput
@@ -450,6 +466,7 @@ export type SupplierQuotationUncheckedCreateInput = {
   branchId: string
   supplierId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -481,6 +498,7 @@ export type SupplierQuotationUpdateInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   purchaseRequest?: Prisma.PurchaseRequestUpdateOneWithoutSupplierQuotationsNestedInput
+  requestForQuotation?: Prisma.RequestForQuotationUpdateOneWithoutSupplierQuotationNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutSupplierQuotationsCreatedNestedInput
   items?: Prisma.SupplierQuotationItemUpdateManyWithoutSupplierQuotationNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierQuotationNestedInput
@@ -492,6 +510,7 @@ export type SupplierQuotationUncheckedUpdateInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -513,6 +532,7 @@ export type SupplierQuotationCreateManyInput = {
   branchId: string
   supplierId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -547,6 +567,7 @@ export type SupplierQuotationUncheckedUpdateManyInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -570,12 +591,18 @@ export type SupplierQuotationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type SupplierQuotationNullableScalarRelationFilter = {
+  is?: Prisma.SupplierQuotationWhereInput | null
+  isNot?: Prisma.SupplierQuotationWhereInput | null
+}
+
 export type SupplierQuotationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   quotationNo?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
   purchaseRequestId?: Prisma.SortOrder
+  requestForQuotationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   quotationDate?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
@@ -602,6 +629,7 @@ export type SupplierQuotationMaxOrderByAggregateInput = {
   branchId?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
   purchaseRequestId?: Prisma.SortOrder
+  requestForQuotationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   quotationDate?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
@@ -621,6 +649,7 @@ export type SupplierQuotationMinOrderByAggregateInput = {
   branchId?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
   purchaseRequestId?: Prisma.SortOrder
+  requestForQuotationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   quotationDate?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
@@ -644,11 +673,6 @@ export type SupplierQuotationSumOrderByAggregateInput = {
 export type SupplierQuotationScalarRelationFilter = {
   is?: Prisma.SupplierQuotationWhereInput
   isNot?: Prisma.SupplierQuotationWhereInput
-}
-
-export type SupplierQuotationNullableScalarRelationFilter = {
-  is?: Prisma.SupplierQuotationWhereInput | null
-  isNot?: Prisma.SupplierQuotationWhereInput | null
 }
 
 export type SupplierQuotationCreateNestedManyWithoutBranchInput = {
@@ -819,12 +843,40 @@ export type SupplierQuotationUncheckedUpdateManyWithoutPurchaseRequestNestedInpu
   deleteMany?: Prisma.SupplierQuotationScalarWhereInput | Prisma.SupplierQuotationScalarWhereInput[]
 }
 
-export type EnumSupplierQuotationStatusFieldUpdateOperationsInput = {
-  set?: $Enums.SupplierQuotationStatus
+export type SupplierQuotationCreateNestedOneWithoutRequestForQuotationInput = {
+  create?: Prisma.XOR<Prisma.SupplierQuotationCreateWithoutRequestForQuotationInput, Prisma.SupplierQuotationUncheckedCreateWithoutRequestForQuotationInput>
+  connectOrCreate?: Prisma.SupplierQuotationCreateOrConnectWithoutRequestForQuotationInput
+  connect?: Prisma.SupplierQuotationWhereUniqueInput
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
+export type SupplierQuotationUncheckedCreateNestedOneWithoutRequestForQuotationInput = {
+  create?: Prisma.XOR<Prisma.SupplierQuotationCreateWithoutRequestForQuotationInput, Prisma.SupplierQuotationUncheckedCreateWithoutRequestForQuotationInput>
+  connectOrCreate?: Prisma.SupplierQuotationCreateOrConnectWithoutRequestForQuotationInput
+  connect?: Prisma.SupplierQuotationWhereUniqueInput
+}
+
+export type SupplierQuotationUpdateOneWithoutRequestForQuotationNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierQuotationCreateWithoutRequestForQuotationInput, Prisma.SupplierQuotationUncheckedCreateWithoutRequestForQuotationInput>
+  connectOrCreate?: Prisma.SupplierQuotationCreateOrConnectWithoutRequestForQuotationInput
+  upsert?: Prisma.SupplierQuotationUpsertWithoutRequestForQuotationInput
+  disconnect?: Prisma.SupplierQuotationWhereInput | boolean
+  delete?: Prisma.SupplierQuotationWhereInput | boolean
+  connect?: Prisma.SupplierQuotationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierQuotationUpdateToOneWithWhereWithoutRequestForQuotationInput, Prisma.SupplierQuotationUpdateWithoutRequestForQuotationInput>, Prisma.SupplierQuotationUncheckedUpdateWithoutRequestForQuotationInput>
+}
+
+export type SupplierQuotationUncheckedUpdateOneWithoutRequestForQuotationNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierQuotationCreateWithoutRequestForQuotationInput, Prisma.SupplierQuotationUncheckedCreateWithoutRequestForQuotationInput>
+  connectOrCreate?: Prisma.SupplierQuotationCreateOrConnectWithoutRequestForQuotationInput
+  upsert?: Prisma.SupplierQuotationUpsertWithoutRequestForQuotationInput
+  disconnect?: Prisma.SupplierQuotationWhereInput | boolean
+  delete?: Prisma.SupplierQuotationWhereInput | boolean
+  connect?: Prisma.SupplierQuotationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierQuotationUpdateToOneWithWhereWithoutRequestForQuotationInput, Prisma.SupplierQuotationUpdateWithoutRequestForQuotationInput>, Prisma.SupplierQuotationUncheckedUpdateWithoutRequestForQuotationInput>
+}
+
+export type EnumSupplierQuotationStatusFieldUpdateOperationsInput = {
+  set?: $Enums.SupplierQuotationStatus
 }
 
 export type SupplierQuotationCreateNestedOneWithoutItemsInput = {
@@ -872,6 +924,7 @@ export type SupplierQuotationCreateWithoutBranchInput = {
   updatedAt?: Date | string
   supplier: Prisma.SupplierCreateNestedOneWithoutSupplierQuotationsInput
   purchaseRequest?: Prisma.PurchaseRequestCreateNestedOneWithoutSupplierQuotationsInput
+  requestForQuotation?: Prisma.RequestForQuotationCreateNestedOneWithoutSupplierQuotationInput
   createdBy?: Prisma.UserCreateNestedOneWithoutSupplierQuotationsCreatedInput
   items?: Prisma.SupplierQuotationItemCreateNestedManyWithoutSupplierQuotationInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierQuotationInput
@@ -882,6 +935,7 @@ export type SupplierQuotationUncheckedCreateWithoutBranchInput = {
   quotationNo: string
   supplierId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -932,6 +986,7 @@ export type SupplierQuotationScalarWhereInput = {
   branchId?: Prisma.StringFilter<"SupplierQuotation"> | string
   supplierId?: Prisma.StringFilter<"SupplierQuotation"> | string
   purchaseRequestId?: Prisma.StringNullableFilter<"SupplierQuotation"> | string | null
+  requestForQuotationId?: Prisma.StringNullableFilter<"SupplierQuotation"> | string | null
   status?: Prisma.EnumSupplierQuotationStatusFilter<"SupplierQuotation"> | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFilter<"SupplierQuotation"> | Date | string
   validUntil?: Prisma.DateTimeNullableFilter<"SupplierQuotation"> | Date | string | null
@@ -961,6 +1016,7 @@ export type SupplierQuotationCreateWithoutCreatedByInput = {
   branch: Prisma.BranchCreateNestedOneWithoutSupplierQuotationsInput
   supplier: Prisma.SupplierCreateNestedOneWithoutSupplierQuotationsInput
   purchaseRequest?: Prisma.PurchaseRequestCreateNestedOneWithoutSupplierQuotationsInput
+  requestForQuotation?: Prisma.RequestForQuotationCreateNestedOneWithoutSupplierQuotationInput
   items?: Prisma.SupplierQuotationItemCreateNestedManyWithoutSupplierQuotationInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierQuotationInput
 }
@@ -971,6 +1027,7 @@ export type SupplierQuotationUncheckedCreateWithoutCreatedByInput = {
   branchId: string
   supplierId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -1026,6 +1083,7 @@ export type SupplierQuotationCreateWithoutSupplierInput = {
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutSupplierQuotationsInput
   purchaseRequest?: Prisma.PurchaseRequestCreateNestedOneWithoutSupplierQuotationsInput
+  requestForQuotation?: Prisma.RequestForQuotationCreateNestedOneWithoutSupplierQuotationInput
   createdBy?: Prisma.UserCreateNestedOneWithoutSupplierQuotationsCreatedInput
   items?: Prisma.SupplierQuotationItemCreateNestedManyWithoutSupplierQuotationInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierQuotationInput
@@ -1036,6 +1094,7 @@ export type SupplierQuotationUncheckedCreateWithoutSupplierInput = {
   quotationNo: string
   branchId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -1092,6 +1151,7 @@ export type SupplierQuotationCreateWithoutPurchaseRequestInput = {
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutSupplierQuotationsInput
   supplier: Prisma.SupplierCreateNestedOneWithoutSupplierQuotationsInput
+  requestForQuotation?: Prisma.RequestForQuotationCreateNestedOneWithoutSupplierQuotationInput
   createdBy?: Prisma.UserCreateNestedOneWithoutSupplierQuotationsCreatedInput
   items?: Prisma.SupplierQuotationItemCreateNestedManyWithoutSupplierQuotationInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierQuotationInput
@@ -1102,6 +1162,7 @@ export type SupplierQuotationUncheckedCreateWithoutPurchaseRequestInput = {
   quotationNo: string
   branchId: string
   supplierId: string
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -1143,7 +1204,7 @@ export type SupplierQuotationUpdateManyWithWhereWithoutPurchaseRequestInput = {
   data: Prisma.XOR<Prisma.SupplierQuotationUpdateManyMutationInput, Prisma.SupplierQuotationUncheckedUpdateManyWithoutPurchaseRequestInput>
 }
 
-export type SupplierQuotationCreateWithoutItemsInput = {
+export type SupplierQuotationCreateWithoutRequestForQuotationInput = {
   id?: string
   quotationNo: string
   status?: $Enums.SupplierQuotationStatus
@@ -1160,6 +1221,107 @@ export type SupplierQuotationCreateWithoutItemsInput = {
   supplier: Prisma.SupplierCreateNestedOneWithoutSupplierQuotationsInput
   purchaseRequest?: Prisma.PurchaseRequestCreateNestedOneWithoutSupplierQuotationsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutSupplierQuotationsCreatedInput
+  items?: Prisma.SupplierQuotationItemCreateNestedManyWithoutSupplierQuotationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierQuotationInput
+}
+
+export type SupplierQuotationUncheckedCreateWithoutRequestForQuotationInput = {
+  id?: string
+  quotationNo: string
+  branchId: string
+  supplierId: string
+  purchaseRequestId?: string | null
+  status?: $Enums.SupplierQuotationStatus
+  quotationDate?: Date | string
+  validUntil?: Date | string | null
+  notes?: string | null
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.SupplierQuotationItemUncheckedCreateNestedManyWithoutSupplierQuotationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierQuotationInput
+}
+
+export type SupplierQuotationCreateOrConnectWithoutRequestForQuotationInput = {
+  where: Prisma.SupplierQuotationWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierQuotationCreateWithoutRequestForQuotationInput, Prisma.SupplierQuotationUncheckedCreateWithoutRequestForQuotationInput>
+}
+
+export type SupplierQuotationUpsertWithoutRequestForQuotationInput = {
+  update: Prisma.XOR<Prisma.SupplierQuotationUpdateWithoutRequestForQuotationInput, Prisma.SupplierQuotationUncheckedUpdateWithoutRequestForQuotationInput>
+  create: Prisma.XOR<Prisma.SupplierQuotationCreateWithoutRequestForQuotationInput, Prisma.SupplierQuotationUncheckedCreateWithoutRequestForQuotationInput>
+  where?: Prisma.SupplierQuotationWhereInput
+}
+
+export type SupplierQuotationUpdateToOneWithWhereWithoutRequestForQuotationInput = {
+  where?: Prisma.SupplierQuotationWhereInput
+  data: Prisma.XOR<Prisma.SupplierQuotationUpdateWithoutRequestForQuotationInput, Prisma.SupplierQuotationUncheckedUpdateWithoutRequestForQuotationInput>
+}
+
+export type SupplierQuotationUpdateWithoutRequestForQuotationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quotationNo?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
+  quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutSupplierQuotationsNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierQuotationsNestedInput
+  purchaseRequest?: Prisma.PurchaseRequestUpdateOneWithoutSupplierQuotationsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutSupplierQuotationsCreatedNestedInput
+  items?: Prisma.SupplierQuotationItemUpdateManyWithoutSupplierQuotationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierQuotationNestedInput
+}
+
+export type SupplierQuotationUncheckedUpdateWithoutRequestForQuotationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quotationNo?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierId?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
+  quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.SupplierQuotationItemUncheckedUpdateManyWithoutSupplierQuotationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierQuotationNestedInput
+}
+
+export type SupplierQuotationCreateWithoutItemsInput = {
+  id?: string
+  quotationNo: string
+  status?: $Enums.SupplierQuotationStatus
+  quotationDate?: Date | string
+  validUntil?: Date | string | null
+  notes?: string | null
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutSupplierQuotationsInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutSupplierQuotationsInput
+  purchaseRequest?: Prisma.PurchaseRequestCreateNestedOneWithoutSupplierQuotationsInput
+  requestForQuotation?: Prisma.RequestForQuotationCreateNestedOneWithoutSupplierQuotationInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutSupplierQuotationsCreatedInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierQuotationInput
 }
 
@@ -1169,6 +1331,7 @@ export type SupplierQuotationUncheckedCreateWithoutItemsInput = {
   branchId: string
   supplierId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -1215,6 +1378,7 @@ export type SupplierQuotationUpdateWithoutItemsInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   purchaseRequest?: Prisma.PurchaseRequestUpdateOneWithoutSupplierQuotationsNestedInput
+  requestForQuotation?: Prisma.RequestForQuotationUpdateOneWithoutSupplierQuotationNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutSupplierQuotationsCreatedNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierQuotationNestedInput
 }
@@ -1225,6 +1389,7 @@ export type SupplierQuotationUncheckedUpdateWithoutItemsInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1255,6 +1420,7 @@ export type SupplierQuotationCreateWithoutPurchaseOrdersInput = {
   branch: Prisma.BranchCreateNestedOneWithoutSupplierQuotationsInput
   supplier: Prisma.SupplierCreateNestedOneWithoutSupplierQuotationsInput
   purchaseRequest?: Prisma.PurchaseRequestCreateNestedOneWithoutSupplierQuotationsInput
+  requestForQuotation?: Prisma.RequestForQuotationCreateNestedOneWithoutSupplierQuotationInput
   createdBy?: Prisma.UserCreateNestedOneWithoutSupplierQuotationsCreatedInput
   items?: Prisma.SupplierQuotationItemCreateNestedManyWithoutSupplierQuotationInput
 }
@@ -1265,6 +1431,7 @@ export type SupplierQuotationUncheckedCreateWithoutPurchaseOrdersInput = {
   branchId: string
   supplierId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -1311,6 +1478,7 @@ export type SupplierQuotationUpdateWithoutPurchaseOrdersInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   purchaseRequest?: Prisma.PurchaseRequestUpdateOneWithoutSupplierQuotationsNestedInput
+  requestForQuotation?: Prisma.RequestForQuotationUpdateOneWithoutSupplierQuotationNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutSupplierQuotationsCreatedNestedInput
   items?: Prisma.SupplierQuotationItemUpdateManyWithoutSupplierQuotationNestedInput
 }
@@ -1321,6 +1489,7 @@ export type SupplierQuotationUncheckedUpdateWithoutPurchaseOrdersInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1340,6 +1509,7 @@ export type SupplierQuotationCreateManyBranchInput = {
   quotationNo: string
   supplierId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -1368,6 +1538,7 @@ export type SupplierQuotationUpdateWithoutBranchInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   purchaseRequest?: Prisma.PurchaseRequestUpdateOneWithoutSupplierQuotationsNestedInput
+  requestForQuotation?: Prisma.RequestForQuotationUpdateOneWithoutSupplierQuotationNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutSupplierQuotationsCreatedNestedInput
   items?: Prisma.SupplierQuotationItemUpdateManyWithoutSupplierQuotationNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierQuotationNestedInput
@@ -1378,6 +1549,7 @@ export type SupplierQuotationUncheckedUpdateWithoutBranchInput = {
   quotationNo?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1398,6 +1570,7 @@ export type SupplierQuotationUncheckedUpdateManyWithoutBranchInput = {
   quotationNo?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1417,6 +1590,7 @@ export type SupplierQuotationCreateManyCreatedByInput = {
   branchId: string
   supplierId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -1445,6 +1619,7 @@ export type SupplierQuotationUpdateWithoutCreatedByInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   purchaseRequest?: Prisma.PurchaseRequestUpdateOneWithoutSupplierQuotationsNestedInput
+  requestForQuotation?: Prisma.RequestForQuotationUpdateOneWithoutSupplierQuotationNestedInput
   items?: Prisma.SupplierQuotationItemUpdateManyWithoutSupplierQuotationNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierQuotationNestedInput
 }
@@ -1455,6 +1630,7 @@ export type SupplierQuotationUncheckedUpdateWithoutCreatedByInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1475,6 +1651,7 @@ export type SupplierQuotationUncheckedUpdateManyWithoutCreatedByInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1492,6 +1669,7 @@ export type SupplierQuotationCreateManySupplierInput = {
   quotationNo: string
   branchId: string
   purchaseRequestId?: string | null
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -1520,6 +1698,7 @@ export type SupplierQuotationUpdateWithoutSupplierInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   purchaseRequest?: Prisma.PurchaseRequestUpdateOneWithoutSupplierQuotationsNestedInput
+  requestForQuotation?: Prisma.RequestForQuotationUpdateOneWithoutSupplierQuotationNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutSupplierQuotationsCreatedNestedInput
   items?: Prisma.SupplierQuotationItemUpdateManyWithoutSupplierQuotationNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierQuotationNestedInput
@@ -1530,6 +1709,7 @@ export type SupplierQuotationUncheckedUpdateWithoutSupplierInput = {
   quotationNo?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1550,6 +1730,7 @@ export type SupplierQuotationUncheckedUpdateManyWithoutSupplierInput = {
   quotationNo?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1568,6 +1749,7 @@ export type SupplierQuotationCreateManyPurchaseRequestInput = {
   quotationNo: string
   branchId: string
   supplierId: string
+  requestForQuotationId?: string | null
   status?: $Enums.SupplierQuotationStatus
   quotationDate?: Date | string
   validUntil?: Date | string | null
@@ -1596,6 +1778,7 @@ export type SupplierQuotationUpdateWithoutPurchaseRequestInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutSupplierQuotationsNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutSupplierQuotationsNestedInput
+  requestForQuotation?: Prisma.RequestForQuotationUpdateOneWithoutSupplierQuotationNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutSupplierQuotationsCreatedNestedInput
   items?: Prisma.SupplierQuotationItemUpdateManyWithoutSupplierQuotationNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierQuotationNestedInput
@@ -1606,6 +1789,7 @@ export type SupplierQuotationUncheckedUpdateWithoutPurchaseRequestInput = {
   quotationNo?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1626,6 +1810,7 @@ export type SupplierQuotationUncheckedUpdateManyWithoutPurchaseRequestInput = {
   quotationNo?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   supplierId?: Prisma.StringFieldUpdateOperationsInput | string
+  requestForQuotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSupplierQuotationStatusFieldUpdateOperationsInput | $Enums.SupplierQuotationStatus
   quotationDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1685,6 +1870,7 @@ export type SupplierQuotationSelect<ExtArgs extends runtime.Types.Extensions.Int
   branchId?: boolean
   supplierId?: boolean
   purchaseRequestId?: boolean
+  requestForQuotationId?: boolean
   status?: boolean
   quotationDate?: boolean
   validUntil?: boolean
@@ -1699,6 +1885,7 @@ export type SupplierQuotationSelect<ExtArgs extends runtime.Types.Extensions.Int
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   purchaseRequest?: boolean | Prisma.SupplierQuotation$purchaseRequestArgs<ExtArgs>
+  requestForQuotation?: boolean | Prisma.SupplierQuotation$requestForQuotationArgs<ExtArgs>
   createdBy?: boolean | Prisma.SupplierQuotation$createdByArgs<ExtArgs>
   items?: boolean | Prisma.SupplierQuotation$itemsArgs<ExtArgs>
   purchaseOrders?: boolean | Prisma.SupplierQuotation$purchaseOrdersArgs<ExtArgs>
@@ -1711,6 +1898,7 @@ export type SupplierQuotationSelectCreateManyAndReturn<ExtArgs extends runtime.T
   branchId?: boolean
   supplierId?: boolean
   purchaseRequestId?: boolean
+  requestForQuotationId?: boolean
   status?: boolean
   quotationDate?: boolean
   validUntil?: boolean
@@ -1725,6 +1913,7 @@ export type SupplierQuotationSelectCreateManyAndReturn<ExtArgs extends runtime.T
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   purchaseRequest?: boolean | Prisma.SupplierQuotation$purchaseRequestArgs<ExtArgs>
+  requestForQuotation?: boolean | Prisma.SupplierQuotation$requestForQuotationArgs<ExtArgs>
   createdBy?: boolean | Prisma.SupplierQuotation$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["supplierQuotation"]>
 
@@ -1734,6 +1923,7 @@ export type SupplierQuotationSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   branchId?: boolean
   supplierId?: boolean
   purchaseRequestId?: boolean
+  requestForQuotationId?: boolean
   status?: boolean
   quotationDate?: boolean
   validUntil?: boolean
@@ -1748,6 +1938,7 @@ export type SupplierQuotationSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   purchaseRequest?: boolean | Prisma.SupplierQuotation$purchaseRequestArgs<ExtArgs>
+  requestForQuotation?: boolean | Prisma.SupplierQuotation$requestForQuotationArgs<ExtArgs>
   createdBy?: boolean | Prisma.SupplierQuotation$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["supplierQuotation"]>
 
@@ -1757,6 +1948,7 @@ export type SupplierQuotationSelectScalar = {
   branchId?: boolean
   supplierId?: boolean
   purchaseRequestId?: boolean
+  requestForQuotationId?: boolean
   status?: boolean
   quotationDate?: boolean
   validUntil?: boolean
@@ -1770,11 +1962,12 @@ export type SupplierQuotationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SupplierQuotationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quotationNo" | "branchId" | "supplierId" | "purchaseRequestId" | "status" | "quotationDate" | "validUntil" | "notes" | "subtotal" | "discount" | "tax" | "total" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["supplierQuotation"]>
+export type SupplierQuotationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quotationNo" | "branchId" | "supplierId" | "purchaseRequestId" | "requestForQuotationId" | "status" | "quotationDate" | "validUntil" | "notes" | "subtotal" | "discount" | "tax" | "total" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["supplierQuotation"]>
 export type SupplierQuotationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   purchaseRequest?: boolean | Prisma.SupplierQuotation$purchaseRequestArgs<ExtArgs>
+  requestForQuotation?: boolean | Prisma.SupplierQuotation$requestForQuotationArgs<ExtArgs>
   createdBy?: boolean | Prisma.SupplierQuotation$createdByArgs<ExtArgs>
   items?: boolean | Prisma.SupplierQuotation$itemsArgs<ExtArgs>
   purchaseOrders?: boolean | Prisma.SupplierQuotation$purchaseOrdersArgs<ExtArgs>
@@ -1784,12 +1977,14 @@ export type SupplierQuotationIncludeCreateManyAndReturn<ExtArgs extends runtime.
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   purchaseRequest?: boolean | Prisma.SupplierQuotation$purchaseRequestArgs<ExtArgs>
+  requestForQuotation?: boolean | Prisma.SupplierQuotation$requestForQuotationArgs<ExtArgs>
   createdBy?: boolean | Prisma.SupplierQuotation$createdByArgs<ExtArgs>
 }
 export type SupplierQuotationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   purchaseRequest?: boolean | Prisma.SupplierQuotation$purchaseRequestArgs<ExtArgs>
+  requestForQuotation?: boolean | Prisma.SupplierQuotation$requestForQuotationArgs<ExtArgs>
   createdBy?: boolean | Prisma.SupplierQuotation$createdByArgs<ExtArgs>
 }
 
@@ -1799,6 +1994,7 @@ export type $SupplierQuotationPayload<ExtArgs extends runtime.Types.Extensions.I
     branch: Prisma.$BranchPayload<ExtArgs>
     supplier: Prisma.$SupplierPayload<ExtArgs>
     purchaseRequest: Prisma.$PurchaseRequestPayload<ExtArgs> | null
+    requestForQuotation: Prisma.$RequestForQuotationPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs> | null
     items: Prisma.$SupplierQuotationItemPayload<ExtArgs>[]
     purchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
@@ -1809,6 +2005,7 @@ export type $SupplierQuotationPayload<ExtArgs extends runtime.Types.Extensions.I
     branchId: string
     supplierId: string
     purchaseRequestId: string | null
+    requestForQuotationId: string | null
     status: $Enums.SupplierQuotationStatus
     quotationDate: Date
     validUntil: Date | null
@@ -2217,6 +2414,7 @@ export interface Prisma__SupplierQuotationClient<T, Null = never, ExtArgs extend
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   purchaseRequest<T extends Prisma.SupplierQuotation$purchaseRequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierQuotation$purchaseRequestArgs<ExtArgs>>): Prisma.Prisma__PurchaseRequestClient<runtime.Types.Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  requestForQuotation<T extends Prisma.SupplierQuotation$requestForQuotationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierQuotation$requestForQuotationArgs<ExtArgs>>): Prisma.Prisma__RequestForQuotationClient<runtime.Types.Result.GetResult<Prisma.$RequestForQuotationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.SupplierQuotation$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierQuotation$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.SupplierQuotation$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierQuotation$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierQuotationItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   purchaseOrders<T extends Prisma.SupplierQuotation$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierQuotation$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2254,6 +2452,7 @@ export interface SupplierQuotationFieldRefs {
   readonly branchId: Prisma.FieldRef<"SupplierQuotation", 'String'>
   readonly supplierId: Prisma.FieldRef<"SupplierQuotation", 'String'>
   readonly purchaseRequestId: Prisma.FieldRef<"SupplierQuotation", 'String'>
+  readonly requestForQuotationId: Prisma.FieldRef<"SupplierQuotation", 'String'>
   readonly status: Prisma.FieldRef<"SupplierQuotation", 'SupplierQuotationStatus'>
   readonly quotationDate: Prisma.FieldRef<"SupplierQuotation", 'DateTime'>
   readonly validUntil: Prisma.FieldRef<"SupplierQuotation", 'DateTime'>
@@ -2682,6 +2881,25 @@ export type SupplierQuotation$purchaseRequestArgs<ExtArgs extends runtime.Types.
    */
   include?: Prisma.PurchaseRequestInclude<ExtArgs> | null
   where?: Prisma.PurchaseRequestWhereInput
+}
+
+/**
+ * SupplierQuotation.requestForQuotation
+ */
+export type SupplierQuotation$requestForQuotationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequestForQuotation
+   */
+  select?: Prisma.RequestForQuotationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequestForQuotation
+   */
+  omit?: Prisma.RequestForQuotationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequestForQuotationInclude<ExtArgs> | null
+  where?: Prisma.RequestForQuotationWhereInput
 }
 
 /**

@@ -411,6 +411,8 @@ export const ModelName = {
   AssemblyComponent: 'AssemblyComponent',
   PurchaseRequest: 'PurchaseRequest',
   PurchaseRequestItem: 'PurchaseRequestItem',
+  RequestForQuotation: 'RequestForQuotation',
+  RequestForQuotationItem: 'RequestForQuotationItem',
   SupplierQuotation: 'SupplierQuotation',
   SupplierQuotationItem: 'SupplierQuotationItem',
   PurchaseOrder: 'PurchaseOrder',
@@ -464,7 +466,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "branch" | "user" | "customer" | "supplier" | "productCategory" | "product" | "inventoryBalance" | "inventoryMovement" | "billOfMaterial" | "billOfMaterialItem" | "assembly" | "assemblyComponent" | "purchaseRequest" | "purchaseRequestItem" | "supplierQuotation" | "supplierQuotationItem" | "purchaseOrder" | "purchaseOrderItem" | "receiving" | "receivingItem" | "purchaseInvoice" | "purchaseInvoiceItem" | "accountsPayable" | "supplierPayment" | "cashBankTransaction" | "cashBankAccount" | "paymentVoucher" | "salesInquiry" | "salesInquiryItem" | "salesQuotation" | "salesQuotationItem" | "salesOrder" | "salesOrderItem" | "inventoryReservation" | "salesInvoice" | "salesInvoiceItem" | "customerPayment" | "accountsReceivable" | "inventoryAdjustment" | "inventoryAdjustmentItem" | "serviceInvoice" | "serviceJob" | "serviceJobPart" | "serviceInvoiceItem" | "bankReconciliation" | "bankReconciliationItem" | "pettyCashFund" | "pettyCashVoucher" | "pettyCashReplenishment" | "salesReturn" | "salesReturnItem" | "rolePermission"
+    modelProps: "branch" | "user" | "customer" | "supplier" | "productCategory" | "product" | "inventoryBalance" | "inventoryMovement" | "billOfMaterial" | "billOfMaterialItem" | "assembly" | "assemblyComponent" | "purchaseRequest" | "purchaseRequestItem" | "requestForQuotation" | "requestForQuotationItem" | "supplierQuotation" | "supplierQuotationItem" | "purchaseOrder" | "purchaseOrderItem" | "receiving" | "receivingItem" | "purchaseInvoice" | "purchaseInvoiceItem" | "accountsPayable" | "supplierPayment" | "cashBankTransaction" | "cashBankAccount" | "paymentVoucher" | "salesInquiry" | "salesInquiryItem" | "salesQuotation" | "salesQuotationItem" | "salesOrder" | "salesOrderItem" | "inventoryReservation" | "salesInvoice" | "salesInvoiceItem" | "customerPayment" | "accountsReceivable" | "inventoryAdjustment" | "inventoryAdjustmentItem" | "serviceInvoice" | "serviceJob" | "serviceJobPart" | "serviceInvoiceItem" | "bankReconciliation" | "bankReconciliationItem" | "pettyCashFund" | "pettyCashVoucher" | "pettyCashReplenishment" | "salesReturn" | "salesReturnItem" | "rolePermission"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1501,6 +1503,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PurchaseRequestItemCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PurchaseRequestItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    RequestForQuotation: {
+      payload: Prisma.$RequestForQuotationPayload<ExtArgs>
+      fields: Prisma.RequestForQuotationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RequestForQuotationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RequestForQuotationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload>
+        }
+        findFirst: {
+          args: Prisma.RequestForQuotationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RequestForQuotationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload>
+        }
+        findMany: {
+          args: Prisma.RequestForQuotationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload>[]
+        }
+        create: {
+          args: Prisma.RequestForQuotationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload>
+        }
+        createMany: {
+          args: Prisma.RequestForQuotationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RequestForQuotationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload>[]
+        }
+        delete: {
+          args: Prisma.RequestForQuotationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload>
+        }
+        update: {
+          args: Prisma.RequestForQuotationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload>
+        }
+        deleteMany: {
+          args: Prisma.RequestForQuotationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RequestForQuotationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RequestForQuotationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload>[]
+        }
+        upsert: {
+          args: Prisma.RequestForQuotationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationPayload>
+        }
+        aggregate: {
+          args: Prisma.RequestForQuotationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRequestForQuotation>
+        }
+        groupBy: {
+          args: Prisma.RequestForQuotationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RequestForQuotationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RequestForQuotationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RequestForQuotationCountAggregateOutputType> | number
+        }
+      }
+    }
+    RequestForQuotationItem: {
+      payload: Prisma.$RequestForQuotationItemPayload<ExtArgs>
+      fields: Prisma.RequestForQuotationItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RequestForQuotationItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RequestForQuotationItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload>
+        }
+        findFirst: {
+          args: Prisma.RequestForQuotationItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RequestForQuotationItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload>
+        }
+        findMany: {
+          args: Prisma.RequestForQuotationItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload>[]
+        }
+        create: {
+          args: Prisma.RequestForQuotationItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload>
+        }
+        createMany: {
+          args: Prisma.RequestForQuotationItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RequestForQuotationItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload>[]
+        }
+        delete: {
+          args: Prisma.RequestForQuotationItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload>
+        }
+        update: {
+          args: Prisma.RequestForQuotationItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.RequestForQuotationItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RequestForQuotationItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RequestForQuotationItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.RequestForQuotationItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestForQuotationItemPayload>
+        }
+        aggregate: {
+          args: Prisma.RequestForQuotationItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRequestForQuotationItem>
+        }
+        groupBy: {
+          args: Prisma.RequestForQuotationItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RequestForQuotationItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RequestForQuotationItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RequestForQuotationItemCountAggregateOutputType> | number
         }
       }
     }
@@ -4555,12 +4705,42 @@ export const PurchaseRequestItemScalarFieldEnum = {
 export type PurchaseRequestItemScalarFieldEnum = (typeof PurchaseRequestItemScalarFieldEnum)[keyof typeof PurchaseRequestItemScalarFieldEnum]
 
 
+export const RequestForQuotationScalarFieldEnum = {
+  id: 'id',
+  rfqNo: 'rfqNo',
+  branchId: 'branchId',
+  supplierId: 'supplierId',
+  purchaseRequestId: 'purchaseRequestId',
+  status: 'status',
+  issueDate: 'issueDate',
+  dueDate: 'dueDate',
+  notes: 'notes',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RequestForQuotationScalarFieldEnum = (typeof RequestForQuotationScalarFieldEnum)[keyof typeof RequestForQuotationScalarFieldEnum]
+
+
+export const RequestForQuotationItemScalarFieldEnum = {
+  id: 'id',
+  requestForQuotationId: 'requestForQuotationId',
+  productId: 'productId',
+  quantity: 'quantity',
+  notes: 'notes'
+} as const
+
+export type RequestForQuotationItemScalarFieldEnum = (typeof RequestForQuotationItemScalarFieldEnum)[keyof typeof RequestForQuotationItemScalarFieldEnum]
+
+
 export const SupplierQuotationScalarFieldEnum = {
   id: 'id',
   quotationNo: 'quotationNo',
   branchId: 'branchId',
   supplierId: 'supplierId',
   purchaseRequestId: 'purchaseRequestId',
+  requestForQuotationId: 'requestForQuotationId',
   status: 'status',
   quotationDate: 'quotationDate',
   validUntil: 'validUntil',
@@ -5404,6 +5584,20 @@ export type ListEnumPurchaseRequestStatusFieldRefInput<$PrismaModel> = FieldRefI
 
 
 /**
+ * Reference to a field of type 'RequestForQuotationStatus'
+ */
+export type EnumRequestForQuotationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequestForQuotationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'RequestForQuotationStatus[]'
+ */
+export type ListEnumRequestForQuotationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequestForQuotationStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'SupplierQuotationStatus'
  */
 export type EnumSupplierQuotationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplierQuotationStatus'>
@@ -6029,6 +6223,8 @@ export type GlobalOmitConfig = {
   assemblyComponent?: Prisma.AssemblyComponentOmit
   purchaseRequest?: Prisma.PurchaseRequestOmit
   purchaseRequestItem?: Prisma.PurchaseRequestItemOmit
+  requestForQuotation?: Prisma.RequestForQuotationOmit
+  requestForQuotationItem?: Prisma.RequestForQuotationItemOmit
   supplierQuotation?: Prisma.SupplierQuotationOmit
   supplierQuotationItem?: Prisma.SupplierQuotationItemOmit
   purchaseOrder?: Prisma.PurchaseOrderOmit

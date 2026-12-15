@@ -237,6 +237,7 @@ export type BranchWhereInput = {
   bankReconciliations?: Prisma.BankReconciliationListRelationFilter
   pettyCashFunds?: Prisma.PettyCashFundListRelationFilter
   salesReturns?: Prisma.SalesReturnListRelationFilter
+  requestForQuotations?: Prisma.RequestForQuotationListRelationFilter
   users?: Prisma.UserListRelationFilter
   inventoryBalances?: Prisma.InventoryBalanceListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
@@ -276,6 +277,7 @@ export type BranchOrderByWithRelationInput = {
   bankReconciliations?: Prisma.BankReconciliationOrderByRelationAggregateInput
   pettyCashFunds?: Prisma.PettyCashFundOrderByRelationAggregateInput
   salesReturns?: Prisma.SalesReturnOrderByRelationAggregateInput
+  requestForQuotations?: Prisma.RequestForQuotationOrderByRelationAggregateInput
   users?: Prisma.UserOrderByRelationAggregateInput
   inventoryBalances?: Prisma.InventoryBalanceOrderByRelationAggregateInput
   inventoryMovements?: Prisma.InventoryMovementOrderByRelationAggregateInput
@@ -318,6 +320,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   bankReconciliations?: Prisma.BankReconciliationListRelationFilter
   pettyCashFunds?: Prisma.PettyCashFundListRelationFilter
   salesReturns?: Prisma.SalesReturnListRelationFilter
+  requestForQuotations?: Prisma.RequestForQuotationListRelationFilter
   users?: Prisma.UserListRelationFilter
   inventoryBalances?: Prisma.InventoryBalanceListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
@@ -387,6 +390,7 @@ export type BranchCreateInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -426,6 +430,7 @@ export type BranchUncheckedCreateInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -465,6 +470,7 @@ export type BranchUpdateInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -504,6 +510,7 @@ export type BranchUncheckedUpdateInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -678,6 +685,20 @@ export type BranchUpdateOneRequiredWithoutPurchaseRequestsNestedInput = {
   upsert?: Prisma.BranchUpsertWithoutPurchaseRequestsInput
   connect?: Prisma.BranchWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutPurchaseRequestsInput, Prisma.BranchUpdateWithoutPurchaseRequestsInput>, Prisma.BranchUncheckedUpdateWithoutPurchaseRequestsInput>
+}
+
+export type BranchCreateNestedOneWithoutRequestForQuotationsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutRequestForQuotationsInput, Prisma.BranchUncheckedCreateWithoutRequestForQuotationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutRequestForQuotationsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutRequestForQuotationsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutRequestForQuotationsInput, Prisma.BranchUncheckedCreateWithoutRequestForQuotationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutRequestForQuotationsInput
+  upsert?: Prisma.BranchUpsertWithoutRequestForQuotationsInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutRequestForQuotationsInput, Prisma.BranchUpdateWithoutRequestForQuotationsInput>, Prisma.BranchUncheckedUpdateWithoutRequestForQuotationsInput>
 }
 
 export type BranchCreateNestedOneWithoutSupplierQuotationsInput = {
@@ -1021,6 +1042,7 @@ export type BranchCreateWithoutUsersInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
   assemblies?: Prisma.AssemblyCreateNestedManyWithoutBranchInput
@@ -1059,6 +1081,7 @@ export type BranchUncheckedCreateWithoutUsersInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
   assemblies?: Prisma.AssemblyUncheckedCreateNestedManyWithoutBranchInput
@@ -1113,6 +1136,7 @@ export type BranchUpdateWithoutUsersInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
   assemblies?: Prisma.AssemblyUpdateManyWithoutBranchNestedInput
@@ -1151,6 +1175,7 @@ export type BranchUncheckedUpdateWithoutUsersInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
   assemblies?: Prisma.AssemblyUncheckedUpdateManyWithoutBranchNestedInput
@@ -1189,6 +1214,7 @@ export type BranchCreateWithoutInventoryBalancesInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
   assemblies?: Prisma.AssemblyCreateNestedManyWithoutBranchInput
@@ -1227,6 +1253,7 @@ export type BranchUncheckedCreateWithoutInventoryBalancesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
   assemblies?: Prisma.AssemblyUncheckedCreateNestedManyWithoutBranchInput
@@ -1281,6 +1308,7 @@ export type BranchUpdateWithoutInventoryBalancesInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
   assemblies?: Prisma.AssemblyUpdateManyWithoutBranchNestedInput
@@ -1319,6 +1347,7 @@ export type BranchUncheckedUpdateWithoutInventoryBalancesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
   assemblies?: Prisma.AssemblyUncheckedUpdateManyWithoutBranchNestedInput
@@ -1357,6 +1386,7 @@ export type BranchCreateWithoutInventoryMovementsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   assemblies?: Prisma.AssemblyCreateNestedManyWithoutBranchInput
@@ -1395,6 +1425,7 @@ export type BranchUncheckedCreateWithoutInventoryMovementsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   assemblies?: Prisma.AssemblyUncheckedCreateNestedManyWithoutBranchInput
@@ -1449,6 +1480,7 @@ export type BranchUpdateWithoutInventoryMovementsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   assemblies?: Prisma.AssemblyUpdateManyWithoutBranchNestedInput
@@ -1487,6 +1519,7 @@ export type BranchUncheckedUpdateWithoutInventoryMovementsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   assemblies?: Prisma.AssemblyUncheckedUpdateManyWithoutBranchNestedInput
@@ -1525,6 +1558,7 @@ export type BranchCreateWithoutAssembliesInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -1563,6 +1597,7 @@ export type BranchUncheckedCreateWithoutAssembliesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -1617,6 +1652,7 @@ export type BranchUpdateWithoutAssembliesInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -1655,6 +1691,7 @@ export type BranchUncheckedUpdateWithoutAssembliesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -1692,6 +1729,7 @@ export type BranchCreateWithoutPurchaseRequestsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -1730,6 +1768,7 @@ export type BranchUncheckedCreateWithoutPurchaseRequestsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -1784,6 +1823,7 @@ export type BranchUpdateWithoutPurchaseRequestsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -1800,6 +1840,179 @@ export type BranchUncheckedUpdateWithoutPurchaseRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplierQuotations?: Prisma.SupplierQuotationUncheckedUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
+  receivings?: Prisma.ReceivingUncheckedUpdateManyWithoutBranchNestedInput
+  purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  accountsPayables?: Prisma.AccountsPayableUncheckedUpdateManyWithoutBranchNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  cashBankTransactions?: Prisma.CashBankTransactionUncheckedUpdateManyWithoutBranchNestedInput
+  cashBankAccounts?: Prisma.CashBankAccountUncheckedUpdateManyWithoutBranchNestedInput
+  paymentVouchers?: Prisma.PaymentVoucherUncheckedUpdateManyWithoutBranchNestedInput
+  salesInquiries?: Prisma.SalesInquiryUncheckedUpdateManyWithoutBranchNestedInput
+  salesQuotations?: Prisma.SalesQuotationUncheckedUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutBranchNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutBranchNestedInput
+  salesInvoices?: Prisma.SalesInvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  accountsReceivables?: Prisma.AccountsReceivableUncheckedUpdateManyWithoutBranchNestedInput
+  inventoryAdjustments?: Prisma.InventoryAdjustmentUncheckedUpdateManyWithoutBranchNestedInput
+  serviceInvoices?: Prisma.ServiceInvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  serviceJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutBranchNestedInput
+  bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
+  pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
+  salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
+  assemblies?: Prisma.AssemblyUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutRequestForQuotationsInput = {
+  id?: string
+  code: string
+  name: string
+  address?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBranchInput
+  supplierQuotations?: Prisma.SupplierQuotationCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
+  receivings?: Prisma.ReceivingCreateNestedManyWithoutBranchInput
+  purchaseInvoices?: Prisma.PurchaseInvoiceCreateNestedManyWithoutBranchInput
+  accountsPayables?: Prisma.AccountsPayableCreateNestedManyWithoutBranchInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutBranchInput
+  cashBankTransactions?: Prisma.CashBankTransactionCreateNestedManyWithoutBranchInput
+  cashBankAccounts?: Prisma.CashBankAccountCreateNestedManyWithoutBranchInput
+  paymentVouchers?: Prisma.PaymentVoucherCreateNestedManyWithoutBranchInput
+  salesInquiries?: Prisma.SalesInquiryCreateNestedManyWithoutBranchInput
+  salesQuotations?: Prisma.SalesQuotationCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutBranchInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutBranchInput
+  salesInvoices?: Prisma.SalesInvoiceCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  accountsReceivables?: Prisma.AccountsReceivableCreateNestedManyWithoutBranchInput
+  inventoryAdjustments?: Prisma.InventoryAdjustmentCreateNestedManyWithoutBranchInput
+  serviceInvoices?: Prisma.ServiceInvoiceCreateNestedManyWithoutBranchInput
+  serviceJobs?: Prisma.ServiceJobCreateNestedManyWithoutBranchInput
+  bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
+  pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
+  salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
+  inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
+  assemblies?: Prisma.AssemblyCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutRequestForQuotationsInput = {
+  id?: string
+  code: string
+  name: string
+  address?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBranchInput
+  supplierQuotations?: Prisma.SupplierQuotationUncheckedCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
+  receivings?: Prisma.ReceivingUncheckedCreateNestedManyWithoutBranchInput
+  purchaseInvoices?: Prisma.PurchaseInvoiceUncheckedCreateNestedManyWithoutBranchInput
+  accountsPayables?: Prisma.AccountsPayableUncheckedCreateNestedManyWithoutBranchInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutBranchInput
+  cashBankTransactions?: Prisma.CashBankTransactionUncheckedCreateNestedManyWithoutBranchInput
+  cashBankAccounts?: Prisma.CashBankAccountUncheckedCreateNestedManyWithoutBranchInput
+  paymentVouchers?: Prisma.PaymentVoucherUncheckedCreateNestedManyWithoutBranchInput
+  salesInquiries?: Prisma.SalesInquiryUncheckedCreateNestedManyWithoutBranchInput
+  salesQuotations?: Prisma.SalesQuotationUncheckedCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutBranchInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutBranchInput
+  salesInvoices?: Prisma.SalesInvoiceUncheckedCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  accountsReceivables?: Prisma.AccountsReceivableUncheckedCreateNestedManyWithoutBranchInput
+  inventoryAdjustments?: Prisma.InventoryAdjustmentUncheckedCreateNestedManyWithoutBranchInput
+  serviceInvoices?: Prisma.ServiceInvoiceUncheckedCreateNestedManyWithoutBranchInput
+  serviceJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutBranchInput
+  bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
+  pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
+  salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
+  assemblies?: Prisma.AssemblyUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutRequestForQuotationsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutRequestForQuotationsInput, Prisma.BranchUncheckedCreateWithoutRequestForQuotationsInput>
+}
+
+export type BranchUpsertWithoutRequestForQuotationsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutRequestForQuotationsInput, Prisma.BranchUncheckedUpdateWithoutRequestForQuotationsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutRequestForQuotationsInput, Prisma.BranchUncheckedCreateWithoutRequestForQuotationsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutRequestForQuotationsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutRequestForQuotationsInput, Prisma.BranchUncheckedUpdateWithoutRequestForQuotationsInput>
+}
+
+export type BranchUpdateWithoutRequestForQuotationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBranchNestedInput
+  supplierQuotations?: Prisma.SupplierQuotationUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
+  receivings?: Prisma.ReceivingUpdateManyWithoutBranchNestedInput
+  purchaseInvoices?: Prisma.PurchaseInvoiceUpdateManyWithoutBranchNestedInput
+  accountsPayables?: Prisma.AccountsPayableUpdateManyWithoutBranchNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutBranchNestedInput
+  cashBankTransactions?: Prisma.CashBankTransactionUpdateManyWithoutBranchNestedInput
+  cashBankAccounts?: Prisma.CashBankAccountUpdateManyWithoutBranchNestedInput
+  paymentVouchers?: Prisma.PaymentVoucherUpdateManyWithoutBranchNestedInput
+  salesInquiries?: Prisma.SalesInquiryUpdateManyWithoutBranchNestedInput
+  salesQuotations?: Prisma.SalesQuotationUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutBranchNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutBranchNestedInput
+  salesInvoices?: Prisma.SalesInvoiceUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  accountsReceivables?: Prisma.AccountsReceivableUpdateManyWithoutBranchNestedInput
+  inventoryAdjustments?: Prisma.InventoryAdjustmentUpdateManyWithoutBranchNestedInput
+  serviceInvoices?: Prisma.ServiceInvoiceUpdateManyWithoutBranchNestedInput
+  serviceJobs?: Prisma.ServiceJobUpdateManyWithoutBranchNestedInput
+  bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
+  pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
+  salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
+  assemblies?: Prisma.AssemblyUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutRequestForQuotationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBranchNestedInput
   supplierQuotations?: Prisma.SupplierQuotationUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   receivings?: Prisma.ReceivingUncheckedUpdateManyWithoutBranchNestedInput
@@ -1860,6 +2073,7 @@ export type BranchCreateWithoutSupplierQuotationsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -1898,6 +2112,7 @@ export type BranchUncheckedCreateWithoutSupplierQuotationsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -1952,6 +2167,7 @@ export type BranchUpdateWithoutSupplierQuotationsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -1990,6 +2206,7 @@ export type BranchUncheckedUpdateWithoutSupplierQuotationsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -2028,6 +2245,7 @@ export type BranchCreateWithoutPurchaseOrdersInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -2066,6 +2284,7 @@ export type BranchUncheckedCreateWithoutPurchaseOrdersInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -2120,6 +2339,7 @@ export type BranchUpdateWithoutPurchaseOrdersInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -2158,6 +2378,7 @@ export type BranchUncheckedUpdateWithoutPurchaseOrdersInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -2196,6 +2417,7 @@ export type BranchCreateWithoutReceivingsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -2234,6 +2456,7 @@ export type BranchUncheckedCreateWithoutReceivingsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -2288,6 +2511,7 @@ export type BranchUpdateWithoutReceivingsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -2326,6 +2550,7 @@ export type BranchUncheckedUpdateWithoutReceivingsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -2364,6 +2589,7 @@ export type BranchCreateWithoutPurchaseInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -2402,6 +2628,7 @@ export type BranchUncheckedCreateWithoutPurchaseInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -2456,6 +2683,7 @@ export type BranchUpdateWithoutPurchaseInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -2494,6 +2722,7 @@ export type BranchUncheckedUpdateWithoutPurchaseInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -2532,6 +2761,7 @@ export type BranchCreateWithoutAccountsPayablesInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -2570,6 +2800,7 @@ export type BranchUncheckedCreateWithoutAccountsPayablesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -2624,6 +2855,7 @@ export type BranchUpdateWithoutAccountsPayablesInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -2662,6 +2894,7 @@ export type BranchUncheckedUpdateWithoutAccountsPayablesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -2700,6 +2933,7 @@ export type BranchCreateWithoutSupplierPaymentsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -2738,6 +2972,7 @@ export type BranchUncheckedCreateWithoutSupplierPaymentsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -2792,6 +3027,7 @@ export type BranchUpdateWithoutSupplierPaymentsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -2830,6 +3066,7 @@ export type BranchUncheckedUpdateWithoutSupplierPaymentsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -2868,6 +3105,7 @@ export type BranchCreateWithoutCashBankTransactionsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -2906,6 +3144,7 @@ export type BranchUncheckedCreateWithoutCashBankTransactionsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -2960,6 +3199,7 @@ export type BranchUpdateWithoutCashBankTransactionsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -2998,6 +3238,7 @@ export type BranchUncheckedUpdateWithoutCashBankTransactionsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -3036,6 +3277,7 @@ export type BranchCreateWithoutCashBankAccountsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -3074,6 +3316,7 @@ export type BranchUncheckedCreateWithoutCashBankAccountsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -3128,6 +3371,7 @@ export type BranchUpdateWithoutCashBankAccountsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -3166,6 +3410,7 @@ export type BranchUncheckedUpdateWithoutCashBankAccountsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -3204,6 +3449,7 @@ export type BranchCreateWithoutPaymentVouchersInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -3242,6 +3488,7 @@ export type BranchUncheckedCreateWithoutPaymentVouchersInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -3296,6 +3543,7 @@ export type BranchUpdateWithoutPaymentVouchersInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -3334,6 +3582,7 @@ export type BranchUncheckedUpdateWithoutPaymentVouchersInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -3372,6 +3621,7 @@ export type BranchCreateWithoutSalesInquiriesInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -3410,6 +3660,7 @@ export type BranchUncheckedCreateWithoutSalesInquiriesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -3464,6 +3715,7 @@ export type BranchUpdateWithoutSalesInquiriesInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -3502,6 +3754,7 @@ export type BranchUncheckedUpdateWithoutSalesInquiriesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -3540,6 +3793,7 @@ export type BranchCreateWithoutSalesQuotationsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -3578,6 +3832,7 @@ export type BranchUncheckedCreateWithoutSalesQuotationsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -3632,6 +3887,7 @@ export type BranchUpdateWithoutSalesQuotationsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -3670,6 +3926,7 @@ export type BranchUncheckedUpdateWithoutSalesQuotationsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -3708,6 +3965,7 @@ export type BranchCreateWithoutSalesOrdersInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -3746,6 +4004,7 @@ export type BranchUncheckedCreateWithoutSalesOrdersInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -3800,6 +4059,7 @@ export type BranchUpdateWithoutSalesOrdersInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -3838,6 +4098,7 @@ export type BranchUncheckedUpdateWithoutSalesOrdersInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -3876,6 +4137,7 @@ export type BranchCreateWithoutInventoryReservationsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -3914,6 +4176,7 @@ export type BranchUncheckedCreateWithoutInventoryReservationsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -3968,6 +4231,7 @@ export type BranchUpdateWithoutInventoryReservationsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -4006,6 +4270,7 @@ export type BranchUncheckedUpdateWithoutInventoryReservationsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -4044,6 +4309,7 @@ export type BranchCreateWithoutSalesInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -4082,6 +4348,7 @@ export type BranchUncheckedCreateWithoutSalesInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -4136,6 +4403,7 @@ export type BranchUpdateWithoutSalesInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -4174,6 +4442,7 @@ export type BranchUncheckedUpdateWithoutSalesInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -4212,6 +4481,7 @@ export type BranchCreateWithoutCustomerPaymentsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -4250,6 +4520,7 @@ export type BranchUncheckedCreateWithoutCustomerPaymentsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -4304,6 +4575,7 @@ export type BranchUpdateWithoutCustomerPaymentsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -4342,6 +4614,7 @@ export type BranchUncheckedUpdateWithoutCustomerPaymentsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -4380,6 +4653,7 @@ export type BranchCreateWithoutAccountsReceivablesInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -4418,6 +4692,7 @@ export type BranchUncheckedCreateWithoutAccountsReceivablesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -4472,6 +4747,7 @@ export type BranchUpdateWithoutAccountsReceivablesInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -4510,6 +4786,7 @@ export type BranchUncheckedUpdateWithoutAccountsReceivablesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -4548,6 +4825,7 @@ export type BranchCreateWithoutInventoryAdjustmentsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -4586,6 +4864,7 @@ export type BranchUncheckedCreateWithoutInventoryAdjustmentsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -4640,6 +4919,7 @@ export type BranchUpdateWithoutInventoryAdjustmentsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -4678,6 +4958,7 @@ export type BranchUncheckedUpdateWithoutInventoryAdjustmentsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -4716,6 +4997,7 @@ export type BranchCreateWithoutServiceInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -4754,6 +5036,7 @@ export type BranchUncheckedCreateWithoutServiceInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -4808,6 +5091,7 @@ export type BranchUpdateWithoutServiceInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -4846,6 +5130,7 @@ export type BranchUncheckedUpdateWithoutServiceInvoicesInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -4884,6 +5169,7 @@ export type BranchCreateWithoutServiceJobsInput = {
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -4922,6 +5208,7 @@ export type BranchUncheckedCreateWithoutServiceJobsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -4976,6 +5263,7 @@ export type BranchUpdateWithoutServiceJobsInput = {
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -5014,6 +5302,7 @@ export type BranchUncheckedUpdateWithoutServiceJobsInput = {
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -5052,6 +5341,7 @@ export type BranchCreateWithoutBankReconciliationsInput = {
   serviceJobs?: Prisma.ServiceJobCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -5090,6 +5380,7 @@ export type BranchUncheckedCreateWithoutBankReconciliationsInput = {
   serviceJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -5144,6 +5435,7 @@ export type BranchUpdateWithoutBankReconciliationsInput = {
   serviceJobs?: Prisma.ServiceJobUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -5182,6 +5474,7 @@ export type BranchUncheckedUpdateWithoutBankReconciliationsInput = {
   serviceJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -5220,6 +5513,7 @@ export type BranchCreateWithoutPettyCashFundsInput = {
   serviceJobs?: Prisma.ServiceJobCreateNestedManyWithoutBranchInput
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -5258,6 +5552,7 @@ export type BranchUncheckedCreateWithoutPettyCashFundsInput = {
   serviceJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutBranchInput
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   salesReturns?: Prisma.SalesReturnUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -5312,6 +5607,7 @@ export type BranchUpdateWithoutPettyCashFundsInput = {
   serviceJobs?: Prisma.ServiceJobUpdateManyWithoutBranchNestedInput
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -5350,6 +5646,7 @@ export type BranchUncheckedUpdateWithoutPettyCashFundsInput = {
   serviceJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutBranchNestedInput
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   salesReturns?: Prisma.SalesReturnUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -5388,6 +5685,7 @@ export type BranchCreateWithoutSalesReturnsInput = {
   serviceJobs?: Prisma.ServiceJobCreateNestedManyWithoutBranchInput
   bankReconciliations?: Prisma.BankReconciliationCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationCreateNestedManyWithoutBranchInput
   users?: Prisma.UserCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutBranchInput
@@ -5426,6 +5724,7 @@ export type BranchUncheckedCreateWithoutSalesReturnsInput = {
   serviceJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutBranchInput
   bankReconciliations?: Prisma.BankReconciliationUncheckedCreateNestedManyWithoutBranchInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedCreateNestedManyWithoutBranchInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutBranchInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutBranchInput
@@ -5480,6 +5779,7 @@ export type BranchUpdateWithoutSalesReturnsInput = {
   serviceJobs?: Prisma.ServiceJobUpdateManyWithoutBranchNestedInput
   bankReconciliations?: Prisma.BankReconciliationUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutBranchNestedInput
@@ -5518,6 +5818,7 @@ export type BranchUncheckedUpdateWithoutSalesReturnsInput = {
   serviceJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutBranchNestedInput
   bankReconciliations?: Prisma.BankReconciliationUncheckedUpdateManyWithoutBranchNestedInput
   pettyCashFunds?: Prisma.PettyCashFundUncheckedUpdateManyWithoutBranchNestedInput
+  requestForQuotations?: Prisma.RequestForQuotationUncheckedUpdateManyWithoutBranchNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutBranchNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutBranchNestedInput
@@ -5553,6 +5854,7 @@ export type BranchCountOutputType = {
   bankReconciliations: number
   pettyCashFunds: number
   salesReturns: number
+  requestForQuotations: number
   users: number
   inventoryBalances: number
   inventoryMovements: number
@@ -5583,6 +5885,7 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   bankReconciliations?: boolean | BranchCountOutputTypeCountBankReconciliationsArgs
   pettyCashFunds?: boolean | BranchCountOutputTypeCountPettyCashFundsArgs
   salesReturns?: boolean | BranchCountOutputTypeCountSalesReturnsArgs
+  requestForQuotations?: boolean | BranchCountOutputTypeCountRequestForQuotationsArgs
   users?: boolean | BranchCountOutputTypeCountUsersArgs
   inventoryBalances?: boolean | BranchCountOutputTypeCountInventoryBalancesArgs
   inventoryMovements?: boolean | BranchCountOutputTypeCountInventoryMovementsArgs
@@ -5763,6 +6066,13 @@ export type BranchCountOutputTypeCountSalesReturnsArgs<ExtArgs extends runtime.T
 /**
  * BranchCountOutputType without action
  */
+export type BranchCountOutputTypeCountRequestForQuotationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RequestForQuotationWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
 export type BranchCountOutputTypeCountUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserWhereInput
 }
@@ -5822,6 +6132,7 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   bankReconciliations?: boolean | Prisma.Branch$bankReconciliationsArgs<ExtArgs>
   pettyCashFunds?: boolean | Prisma.Branch$pettyCashFundsArgs<ExtArgs>
   salesReturns?: boolean | Prisma.Branch$salesReturnsArgs<ExtArgs>
+  requestForQuotations?: boolean | Prisma.Branch$requestForQuotationsArgs<ExtArgs>
   users?: boolean | Prisma.Branch$usersArgs<ExtArgs>
   inventoryBalances?: boolean | Prisma.Branch$inventoryBalancesArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.Branch$inventoryMovementsArgs<ExtArgs>
@@ -5890,6 +6201,7 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   bankReconciliations?: boolean | Prisma.Branch$bankReconciliationsArgs<ExtArgs>
   pettyCashFunds?: boolean | Prisma.Branch$pettyCashFundsArgs<ExtArgs>
   salesReturns?: boolean | Prisma.Branch$salesReturnsArgs<ExtArgs>
+  requestForQuotations?: boolean | Prisma.Branch$requestForQuotationsArgs<ExtArgs>
   users?: boolean | Prisma.Branch$usersArgs<ExtArgs>
   inventoryBalances?: boolean | Prisma.Branch$inventoryBalancesArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.Branch$inventoryMovementsArgs<ExtArgs>
@@ -5925,6 +6237,7 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     bankReconciliations: Prisma.$BankReconciliationPayload<ExtArgs>[]
     pettyCashFunds: Prisma.$PettyCashFundPayload<ExtArgs>[]
     salesReturns: Prisma.$SalesReturnPayload<ExtArgs>[]
+    requestForQuotations: Prisma.$RequestForQuotationPayload<ExtArgs>[]
     users: Prisma.$UserPayload<ExtArgs>[]
     inventoryBalances: Prisma.$InventoryBalancePayload<ExtArgs>[]
     inventoryMovements: Prisma.$InventoryMovementPayload<ExtArgs>[]
@@ -6357,6 +6670,7 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   bankReconciliations<T extends Prisma.Branch$bankReconciliationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$bankReconciliationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankReconciliationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pettyCashFunds<T extends Prisma.Branch$pettyCashFundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$pettyCashFundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PettyCashFundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salesReturns<T extends Prisma.Branch$salesReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$salesReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requestForQuotations<T extends Prisma.Branch$requestForQuotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$requestForQuotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestForQuotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.Branch$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryBalances<T extends Prisma.Branch$inventoryBalancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$inventoryBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryMovements<T extends Prisma.Branch$inventoryMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$inventoryMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7341,6 +7655,30 @@ export type Branch$salesReturnsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.SalesReturnScalarFieldEnum | Prisma.SalesReturnScalarFieldEnum[]
+}
+
+/**
+ * Branch.requestForQuotations
+ */
+export type Branch$requestForQuotationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequestForQuotation
+   */
+  select?: Prisma.RequestForQuotationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequestForQuotation
+   */
+  omit?: Prisma.RequestForQuotationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequestForQuotationInclude<ExtArgs> | null
+  where?: Prisma.RequestForQuotationWhereInput
+  orderBy?: Prisma.RequestForQuotationOrderByWithRelationInput | Prisma.RequestForQuotationOrderByWithRelationInput[]
+  cursor?: Prisma.RequestForQuotationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RequestForQuotationScalarFieldEnum | Prisma.RequestForQuotationScalarFieldEnum[]
 }
 
 /**

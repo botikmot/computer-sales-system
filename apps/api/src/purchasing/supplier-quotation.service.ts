@@ -53,154 +53,171 @@ export class SupplierQuotationService {
   ): Promise<SupplierQuotationWithRelations> {
     this.validateUniqueProducts(dto.items.map((item) => item.productId));
 
-    // Branch isolation must be checked against the actual requested branch.
-    this.branchAccessService.assertCanAccessBranch(user, dto.branchId);
-
-    const [branch, supplier, purchaseRequest] = await Promise.all([
-      this.prisma.branch.findUnique({
-        where: {
-          id: dto.branchId,
-        },
-      }),
-
-      this.prisma.supplier.findUnique({
-        where: {
-          id: dto.supplierId,
-        },
-      }),
-
-      this.prisma.purchaseRequest.findUnique({
-        where: {
-          id: dto.purchaseRequestId,
-        },
-        include: {
-          items: true,
-        },
-      }),
-    ]);
-
-    if (!branch) {
-      throw new NotFoundException('Branch not found.');
-    }
-
-    if (!supplier || !supplier.isActive) {
-      throw new NotFoundException('Supplier not found or inactive.');
-    }
-
-    if (!purchaseRequest) {
-      throw new NotFoundException('Purchase request not found.');
-    }
-
-    if (purchaseRequest.branchId !== dto.branchId) {
-      throw new BadRequestException(
-        'Purchase request does not belong to the selected branch.',
-      );
-    }
-
-    // Defense-in-depth: also verify the referenced purchase request
-    // against the authenticated user's branch.
-    this.branchAccessService.assertCanAccessBranch(
-      user,
-      purchaseRequest.branchId,
-    );
-
-    if (purchaseRequest.status !== 'APPROVED') {
-      throw new BadRequestException(
-        'Only approved purchase requests can receive supplier quotations.',
-      );
-    }
-
-    const requestedProductIds = new Set(
-      purchaseRequest.items.map((item) => item.productId),
-    );
-
-    const invalidProducts = dto.items
-      .map((item) => item.productId)
-      .filter((productId) => !requestedProductIds.has(productId));
-
-    if (invalidProducts.length > 0) {
-      throw new BadRequestException(
-        'Quotation contains a product that is not included in the purchase request.',
-      );
-    }
-
-    const products = await this.prisma.product.findMany({
+    const rfq = await this.prisma.requestForQuotation.findUnique({
       where: {
-        id: {
-          in: dto.items.map((item) => item.productId),
-        },
-        isActive: true,
+        id: dto.requestForQuotationId,
       },
-      select: {
-        id: true,
+      include: {
+        branch: true,
+        supplier: true,
+        supplierQuotation: true,
+        purchaseRequest: {
+          include: {
+            items: true,
+          },
+        },
+        items: {
+          include: {
+            product: true,
+          },
+        },
       },
     });
 
-    const activeProductIds = new Set(products.map((product) => product.id));
+    if (!rfq) {
+      throw new NotFoundException('Request for quotation not found.');
+    }
 
-    const inactiveProducts = dto.items
-      .map((item) => item.productId)
-      .filter((productId) => !activeProductIds.has(productId));
+    this.branchAccessService.assertCanAccessBranch(user, rfq.branchId);
 
-    if (inactiveProducts.length > 0) {
-      throw new NotFoundException(
-        'One or more quotation products are inactive or do not exist.',
+    if (rfq.status !== 'SENT') {
+      throw new BadRequestException(
+        'Only sent RFQs can receive supplier quotations.',
       );
     }
 
-    const subtotal = dto.items.reduce(
-      (total, item) => total + item.quantity * item.unitCost,
+    if (!rfq.supplier.isActive) {
+      throw new BadRequestException('The RFQ supplier is inactive.');
+    }
+
+    if (rfq.purchaseRequest.status !== 'APPROVED') {
+      throw new BadRequestException(
+        'The purchase request must be approved before receiving supplier quotations.',
+      );
+    }
+
+    if (rfq.items.length === 0) {
+      throw new BadRequestException(
+        'The RFQ does not contain any requested items.',
+      );
+    }
+
+    if (rfq.supplierQuotation) {
+      throw new ConflictException(
+        'A supplier quotation already exists for this RFQ.',
+      );
+    }
+
+    const rfqProductIds = new Set(rfq.items.map((item) => item.productId));
+
+    const submittedProductIds = new Set(
+      dto.items.map((item) => item.productId),
+    );
+
+    if (
+      rfqProductIds.size !== submittedProductIds.size ||
+      [...rfqProductIds].some((id) => !submittedProductIds.has(id))
+    ) {
+      throw new BadRequestException(
+        'Quotation items must exactly match the products requested in the RFQ.',
+      );
+    }
+
+    const inactiveProducts = rfq.items.filter((item) => !item.product.isActive);
+
+    if (inactiveProducts.length > 0) {
+      throw new BadRequestException('One or more RFQ products are inactive.');
+    }
+
+    const quotationItems = rfq.items.map((rfqItem) => {
+      const submittedItem = dto.items.find(
+        (item) => item.productId === rfqItem.productId,
+      );
+
+      if (!submittedItem) {
+        throw new BadRequestException(
+          `Missing supplier cost for product ${rfqItem.product.name}.`,
+        );
+      }
+
+      return {
+        productId: rfqItem.productId,
+        quantity: rfqItem.quantity,
+        unitCost: submittedItem.unitCost,
+        subtotal: rfqItem.quantity * submittedItem.unitCost,
+      };
+    });
+
+    const subtotal = quotationItems.reduce(
+      (total, item) => total + item.subtotal,
       0,
     );
 
     try {
-      return await this.prisma.supplierQuotation.create({
-        data: {
-          quotationNo: this.generateQuotationNo(),
+      return await this.prisma.$transaction(async (tx) => {
+        const quotation = await tx.supplierQuotation.create({
+          data: {
+            quotationNo: this.generateQuotationNo(),
 
-          branchId: dto.branchId,
-          supplierId: dto.supplierId,
-          purchaseRequestId: dto.purchaseRequestId,
+            branchId: rfq.branchId,
+            supplierId: rfq.supplierId,
+            purchaseRequestId: rfq.purchaseRequestId,
+            requestForQuotationId: rfq.id,
 
-          status: 'DRAFT',
+            status: 'DRAFT',
 
-          quotationDate: dto.quotationDate
-            ? new Date(dto.quotationDate)
-            : new Date(),
+            quotationDate: dto.quotationDate
+              ? new Date(dto.quotationDate)
+              : new Date(),
 
-          validUntil: dto.validUntil ? new Date(dto.validUntil) : undefined,
+            validUntil: dto.validUntil ? new Date(dto.validUntil) : undefined,
 
-          notes: dto.notes,
+            notes: dto.notes,
 
-          subtotal,
-          discount: 0,
-          tax: 0,
-          total: subtotal,
+            subtotal,
+            discount: 0,
+            tax: 0,
+            total: subtotal,
 
-          items: {
-            create: dto.items.map((item) => ({
-              productId: item.productId,
-              quantity: item.quantity,
-              unitCost: item.unitCost,
-              subtotal: item.quantity * item.unitCost,
-            })),
-          },
-        },
-
-        include: {
-          branch: true,
-          supplier: true,
-          purchaseRequest: true,
-
-          items: {
-            include: {
-              product: true,
+            items: {
+              create: quotationItems,
             },
           },
-        },
+
+          include: {
+            branch: true,
+            supplier: true,
+            purchaseRequest: true,
+            items: {
+              include: {
+                product: true,
+              },
+            },
+          },
+        });
+
+        await tx.requestForQuotation.update({
+          where: {
+            id: rfq.id,
+          },
+          data: {
+            status: 'RESPONDED',
+          },
+        });
+
+        return quotation;
       });
-    } catch {
-      throw new ConflictException('Unable to create supplier quotation.');
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException(
+          'A supplier quotation already exists for this RFQ.',
+        );
+      }
+
+      throw error;
     }
   }
 
@@ -470,14 +487,6 @@ export class SupplierQuotationService {
 
     const where: Prisma.PurchaseRequestWhereInput = {
       status: 'APPROVED',
-
-      supplierQuotations: {
-        none: {
-          status: {
-            in: ['DRAFT', 'RECEIVED', 'ACCEPTED'],
-          },
-        },
-      },
     };
 
     if (query.search?.trim()) {
@@ -516,17 +525,13 @@ export class SupplierQuotationService {
     const [data, total] = await Promise.all([
       this.prisma.purchaseRequest.findMany({
         where,
-
         orderBy: {
           createdAt: 'desc',
         },
-
         skip,
         take: limit,
-
         include: {
           branch: true,
-
           items: {
             include: {
               product: true,

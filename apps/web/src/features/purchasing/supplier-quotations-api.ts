@@ -140,14 +140,11 @@ export type SupplierQuotationListResponse = {
 
 export type SupplierQuotationItemPayload = {
   productId: string;
-  quantity: number;
   unitCost: number;
 };
 
 export type CreateSupplierQuotationPayload = {
-  branchId: string;
-  supplierId: string;
-  purchaseRequestId: string;
+  requestForQuotationId: string;
   quotationDate?: string;
   validUntil?: string;
   notes?: string;
